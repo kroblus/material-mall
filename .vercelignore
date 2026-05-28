@@ -1,0 +1,8 @@
+.git
+.codex-tools
+node_modules
+build
+server
+.env
+.env.*
+*.log

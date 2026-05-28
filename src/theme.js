@@ -1,68 +1,162 @@
 import { createTheme } from '@mui/material/styles';
 
+const ink = '#211c17';
+const parchment = '#f7f0e4';
+const ivory = '#fffaf0';
+const moss = '#1f4840';
+const clay = '#9b5b3e';
+
 const theme = createTheme({
   palette: {
     primary: {
-      light: '#7986cb',
-      main: '#3f51b5',
-      dark: '#303f9f',
-      contrastText: '#fff',
+      light: '#4d756b',
+      main: moss,
+      dark: '#12312c',
+      contrastText: ivory,
     },
     secondary: {
-      light: '#ff4081',
-      main: '#f50057',
-      dark: '#c51162',
-      contrastText: '#fff',
+      light: '#c78665',
+      main: clay,
+      dark: '#703a28',
+      contrastText: ivory,
     },
     background: {
-      default: '#f5f7fa',
-      paper: '#ffffff',
+      default: parchment,
+      paper: ivory,
     },
+    text: {
+      primary: ink,
+      secondary: '#786f64',
+    },
+    divider: 'rgba(33, 28, 23, 0.12)',
   },
   typography: {
     fontFamily: [
-      '-apple-system',
-      'BlinkMacSystemFont',
+      '"Avenir Next"',
       '"Segoe UI"',
-      'Roboto',
-      '"Helvetica Neue"',
-      'Arial',
+      '"PingFang SC"',
+      '"Microsoft YaHei"',
       'sans-serif',
-      '"Apple Color Emoji"',
-      '"Segoe UI Emoji"',
-      '"Segoe UI Symbol"',
     ].join(','),
+    h1: {
+      fontFamily: '"Georgia", "Times New Roman", "Songti SC", serif',
+      fontWeight: 700,
+      letterSpacing: 0,
+    },
+    h2: {
+      fontFamily: '"Georgia", "Times New Roman", "Songti SC", serif',
+      fontWeight: 700,
+      letterSpacing: 0,
+    },
+    h3: {
+      fontFamily: '"Georgia", "Times New Roman", "Songti SC", serif',
+      fontWeight: 700,
+      letterSpacing: 0,
+    },
     h4: {
-      fontWeight: 600,
-      fontSize: '1.75rem',
+      fontFamily: '"Georgia", "Times New Roman", "Songti SC", serif',
+      fontWeight: 700,
+      letterSpacing: 0,
     },
     h5: {
-      fontWeight: 500,
-      fontSize: '1.5rem',
+      fontWeight: 800,
+      letterSpacing: 0,
+    },
+    h6: {
+      fontWeight: 800,
+      letterSpacing: 0,
+    },
+    button: {
+      fontWeight: 800,
+      letterSpacing: 0,
     },
   },
   components: {
-    MuiCard: {
+    MuiCssBaseline: {
       styleOverrides: {
-        root: {
-          borderRadius: 12,
-          boxShadow: '0 6px 16px rgba(0, 0, 0, 0.08)',
-          transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-          '&:hover': {
-            transform: 'translateY(-8px)',
-            boxShadow: '0 12px 24px rgba(0, 0, 0, 0.12)',
+        '*': {
+          boxSizing: 'border-box',
+        },
+        html: {
+          scrollBehavior: 'smooth',
+        },
+        body: {
+          margin: 0,
+          color: ink,
+          backgroundColor: parchment,
+          textRendering: 'optimizeLegibility',
+          WebkitFontSmoothing: 'antialiased',
+          MozOsxFontSmoothing: 'grayscale',
+        },
+        '::selection': {
+          background: 'rgba(155, 91, 62, 0.28)',
+        },
+        '@media (prefers-reduced-motion: reduce)': {
+          '*': {
+            animationDuration: '0.01ms !important',
+            animationIterationCount: '1 !important',
+            scrollBehavior: 'auto !important',
+            transitionDuration: '0.01ms !important',
           },
+        },
+        '@keyframes riseIn': {
+          from: { opacity: 0, transform: 'translateY(18px)' },
+          to: { opacity: 1, transform: 'translateY(0)' },
         },
       },
     },
     MuiButton: {
       styleOverrides: {
         root: {
-          borderRadius: 8,
+          borderRadius: 999,
           textTransform: 'none',
+          minHeight: 44,
           boxShadow: 'none',
+        },
+        contained: {
+          backgroundColor: ink,
+          color: ivory,
           '&:hover': {
-            boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)',
+            backgroundColor: '#000',
+            boxShadow: '0 16px 32px rgba(33, 28, 23, 0.18)',
+          },
+        },
+        outlined: {
+          borderColor: 'rgba(33, 28, 23, 0.22)',
+          color: ink,
+          '&:hover': {
+            borderColor: ink,
+            backgroundColor: 'rgba(33, 28, 23, 0.04)',
+          },
+        },
+      },
+    },
+    MuiCard: {
+      styleOverrides: {
+        root: {
+          backgroundImage: 'none',
+        },
+      },
+    },
+    MuiPaper: {
+      styleOverrides: {
+        root: {
+          backgroundImage: 'none',
+        },
+      },
+    },
+    MuiChip: {
+      styleOverrides: {
+        root: {
+          fontWeight: 800,
+        },
+      },
+    },
+    MuiTextField: {
+      styleOverrides: {
+        root: {
+          '& .MuiOutlinedInput-root': {
+            borderRadius: 8,
           },
         },
       },
@@ -73,4 +167,4 @@ const theme = createTheme({
   },
 });
 
-export default theme; 
+export default theme;

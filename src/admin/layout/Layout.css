@@ -1,0 +1,220 @@
+.admin-shell {
+  min-height: 100vh;
+  background: #f5f7f6;
+}
+
+.admin-sider {
+  padding: 16px 10px;
+  background: rgba(33, 28, 23, 0.96) !important;
+  border-right: 1px solid rgba(255, 250, 240, 0.12);
+  min-height: 100vh;
+  position: sticky !important;
+  top: 0;
+}
+
+.admin-logo {
+  height: 52px;
+  margin: 0 4px 18px;
+  padding: 0 12px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fffaf0;
+  font-size: 17px;
+  font-weight: 700;
+  background: rgba(255, 250, 240, 0.08);
+  border: 1px solid rgba(255, 250, 240, 0.12);
+}
+
+.admin-logo-mark {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: #211c17;
+  background: #fffaf0;
+}
+
+.admin-side-menu {
+  background: transparent !important;
+  color: rgba(255, 250, 240, 0.76);
+  border-inline-end: 0 !important;
+}
+
+.admin-side-menu .ant-menu-item,
+.admin-side-menu .ant-menu-submenu-title {
+  border-radius: 8px !important;
+  margin: 5px 0 !important;
+}
+
+.admin-side-menu .ant-menu-item-selected {
+  color: #fffaf0 !important;
+  background: rgba(155, 91, 62, 0.36) !important;
+}
+
+.admin-side-menu .ant-menu-submenu-title,
+.admin-side-menu .ant-menu-item {
+  color: rgba(255, 250, 240, 0.78) !important;
+}
+
+.admin-side-menu .ant-menu-submenu-arrow {
+  color: rgba(255, 250, 240, 0.62) !important;
+}
+
+.admin-main {
+  background: transparent;
+  min-width: 0;
+}
+
+.admin-header {
+  height: 72px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom: 1px solid rgba(31, 72, 64, 0.12);
+  backdrop-filter: blur(18px);
+}
+
+.admin-trigger {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: #211c17;
+  background: rgba(31, 72, 64, 0.08);
+}
+
+.admin-trigger:hover {
+  color: #1f4840 !important;
+  background: rgba(31, 72, 64, 0.14) !important;
+}
+
+.admin-top-menu {
+  min-width: 280px;
+  justify-content: flex-end;
+  background: transparent;
+  border-bottom: 0;
+}
+
+.admin-content {
+  min-height: calc(100vh - 72px);
+  padding: 0;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.admin-content .ant-table-wrapper,
+.admin-content .ant-form,
+.admin-content .ant-card {
+  color: #211c17;
+}
+
+.admin-content .ant-table {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.admin-content .ant-table-thead > tr > th {
+  background: rgba(31, 72, 64, 0.08) !important;
+  color: #211c17 !important;
+  font-weight: 800 !important;
+}
+
+.admin-content .ant-btn-primary {
+  background: #1f4840;
+  border-color: #1f4840;
+  box-shadow: none;
+}
+
+.admin-content .ant-btn-primary:hover {
+  background: #163a34 !important;
+  border-color: #163a34 !important;
+}
+
+.admin-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.admin-filter-bar .ant-space-item {
+  min-width: 0;
+}
+
+.admin-nav-drawer .ant-drawer-content,
+.admin-nav-drawer .ant-drawer-header,
+.admin-nav-drawer .ant-drawer-body {
+  background: rgba(33, 28, 23, 0.98);
+  padding: 12px 10px;
+}
+
+.admin-nav-drawer .ant-drawer-header {
+  border-bottom-color: rgba(255, 250, 240, 0.12);
+}
+
+.admin-nav-drawer .ant-drawer-title,
+.admin-nav-drawer .ant-drawer-close {
+  color: #fffaf0;
+}
+
+.admin-drawer-logo {
+  font-weight: 800;
+}
+
+@media (max-width: 767px) {
+  .admin-desktop-sider {
+    display: none;
+  }
+
+  .admin-header {
+    height: 64px;
+    padding: 0 12px;
+  }
+
+  .admin-trigger {
+    width: 40px;
+    height: 40px;
+  }
+
+  .admin-top-menu {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .admin-content {
+    min-height: calc(100vh - 64px);
+  }
+
+  .admin-content .ant-form-inline {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-content .ant-form-inline .ant-form-item {
+    margin-inline-end: 0;
+    width: 100%;
+  }
+
+  .admin-content .ant-form-inline .ant-form-item-control,
+  .admin-content .ant-form-inline .ant-input,
+  .admin-content .ant-form-inline .ant-select {
+    width: 100%;
+  }
+
+  .admin-filter-bar {
+    width: 100%;
+  }
+
+  .admin-filter-bar .ant-input,
+  .admin-filter-bar .ant-picker,
+  .admin-filter-bar .ant-select,
+  .admin-filter-bar .ant-btn {
+    width: 100% !important;
+  }
+}

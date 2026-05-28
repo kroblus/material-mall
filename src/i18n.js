@@ -21,10 +21,13 @@ i18n
           const symbol = CURRENCY_SYMBOLS[lng] || '$';
           
           // 换算金额并保留两位小数
-          const converted = (value * rate).toFixed(2);
+          const converted = Number(value || 0) * rate;
           
           // 添加货币符号和千位分隔符
-          return `${symbol} ${Number(converted).toLocaleString(lng)}`;
+          return `${symbol} ${converted.toLocaleString(lng, {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })}`;
         }
         return value;
       },
