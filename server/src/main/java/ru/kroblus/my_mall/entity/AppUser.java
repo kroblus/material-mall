@@ -66,4 +66,7 @@ public class AppUser {
     @OneToMany(mappedBy = "user")
     private Set<Merchant> userMerchants;
 
+    @OneToMany(mappedBy = "user")
+    private Set<DeliveryPerson> userDeliveryPeople;
+
 }

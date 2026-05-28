@@ -42,4 +42,8 @@ public class OrderItem {
     @JoinColumn(name = "product_id", nullable = false)
     private Product product;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "delivery_package_id")
+    private DeliveryPackage deliveryPackage;
+
 }

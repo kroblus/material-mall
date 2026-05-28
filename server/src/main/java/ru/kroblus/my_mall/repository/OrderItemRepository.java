@@ -4,6 +4,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import ru.kroblus.my_mall.entity.AppUser;
+import ru.kroblus.my_mall.entity.DeliveryPackage;
 import ru.kroblus.my_mall.entity.OrderItem;
 import ru.kroblus.my_mall.entity.Order;
 import ru.kroblus.my_mall.entity.Product;
@@ -16,6 +17,7 @@ public interface OrderItemRepository extends JpaRepository<OrderItem, Integer> {
 
     OrderItem findFirstByProduct(Product products);
     List<OrderItem> findAllByOrder(Order orders);
+    List<OrderItem> findAllByDeliveryPackage(DeliveryPackage deliveryPackage);
 
     @Query("""
             select count(orderItem) > 0
