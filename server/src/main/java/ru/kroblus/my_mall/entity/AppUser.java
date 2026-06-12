@@ -45,6 +45,12 @@ public class AppUser {
     @Column
     private OffsetDateTime createdAt;
 
+    @Column(nullable = false)
+    private Boolean emailVerified = false;
+
+    @Column
+    private OffsetDateTime emailVerifiedAt;
+
     @OneToMany(mappedBy = "user")
     private Set<Cart> userCartses;
 

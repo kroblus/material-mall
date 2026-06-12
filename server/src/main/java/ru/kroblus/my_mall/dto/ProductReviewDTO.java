@@ -25,7 +25,6 @@ public class ProductReviewDTO {
 
     private Integer product;
 
-    @NotNull
     private Integer user;
 
     private String productName;

@@ -3,6 +3,24 @@
   background: #f5f7f6;
 }
 
+.admin-skip-link {
+  position: fixed;
+  top: 12px;
+  left: 16px;
+  z-index: 3000;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #211c17;
+  background: #fffaf0;
+  box-shadow: 0 12px 28px rgba(33, 28, 23, 0.18);
+  transform: translateY(-180%);
+  transition: transform 160ms ease;
+}
+
+.admin-skip-link:focus {
+  transform: translateY(0);
+}
+
 .admin-sider {
   padding: 16px 10px;
   background: rgba(33, 28, 23, 0.96) !important;

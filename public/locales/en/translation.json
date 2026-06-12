@@ -16,7 +16,8 @@
     "allProductsTitle": "Browse the collection",
     "allProductsSubtitle": "Filter by mood, use, or category — every card leads to a clearer product story.",
     "showAll": "Show all",
-    "checkout": "Checkout"
+    "checkout": "Checkout",
+    "loadFailed": "Products could not be loaded. Please check the API service."
   },
   "category": {
     "all": "All",
@@ -77,7 +78,8 @@
     "favoriteCustomerOnly": "Favorites are available for customer accounts.",
     "favoriteRemoved": "Removed from favorites",
     "favoriteAdded": "Saved to favorites",
-    "favoriteFailed": "Favorite action failed. Please try again."
+    "favoriteFailed": "Favorite action failed. Please try again.",
+    "checkoutUnavailable": "This product is visible, but checkout is paused until the merchant completes WeChat Pay onboarding."
   },
   "order": {
     "title": "My Order",
@@ -97,7 +99,48 @@
       "product quantity": "items",
       "product": "Product",
       "product price": "Price: {{price, currency}}"
-    }
+    },
+    "delivery": {
+      "title": "Delivery progress",
+      "packages": "packages",
+      "empty": "Delivery packages will appear after checkout processing begins.",
+      "selectPackage": "Delivery packages",
+      "merchantPackage": "Merchant package",
+      "courier": "Courier",
+      "waitingAssignment": "Waiting for assignment",
+      "liveLocation": "Live delivery location",
+      "liveLocationSubtitle": "The map refreshes automatically while this window is open.",
+      "trackingError": "Live location could not be refreshed.",
+      "timeline": "Delivery timeline",
+      "closeDetails": "Close order details",
+      "statuses": {
+        "pending": "Pending",
+        "processing": "Processing",
+        "shipped": "Shipped",
+        "preparing": "Preparing",
+        "readyforpickup": "Ready for pickup",
+        "pickedup": "Picked up",
+        "intransit": "In transit",
+        "delivered": "Delivered",
+        "cancelled": "Cancelled"
+      },
+      "map": {
+        "ariaLabel": "Delivery location map",
+        "liveLocation": "Live location",
+        "sharingPaused": "Location sharing paused",
+        "refreshing": "Refreshing location...",
+        "waitingLocation": "Waiting for location",
+        "updatedSeconds": "Updated {{count}}s ago",
+        "updatedMinutes": "Updated {{count}}m ago",
+        "accuracy": "Accuracy {{meters}} m",
+        "noGpsFix": "No GPS fix yet",
+        "waitingCourier": "Waiting for courier location",
+        "routeAfterSharing": "The route appears here after location sharing starts."
+      }
+    },
+    "eyebrow": "Orders",
+    "accountLedger": "Account ledger",
+    "loadError": "Orders could not be loaded. Please check the API service."
   },
   "cart": {
     "title": "Cart",
@@ -109,11 +152,15 @@
     "buy": "BUY NOW",
     "empty": "Your cart is empty",
     "goShopping": "Go Shopping",
-    "removeSelected": "Remove Selected"
+    "removeSelected": "Remove Selected",
+    "checkoutUnavailable": "Some items are visible but cannot be checked out until their merchant completes WeChat Pay onboarding.",
+    "itemCheckoutUnavailable": "Checkout paused for this merchant"
   },
   "common": {
     "close": "Close",
-    "more": "more"
+    "more": "more",
+    "retry": "Retry",
+    "skipToMain": "Skip to main content"
   },
   "login": {
     "title": "Sign In",
@@ -130,7 +177,8 @@
       "emptyFields": "Please enter email and password",
       "failed": "Login failed: {{message}}",
       "checkCredentials": "Please check your email and password"
-    }
+    },
+    "forgotPassword": "Forgot password?"
   },
   "signup": {
     "title": "Create Account",
@@ -174,7 +222,8 @@
       "shopNameRequired": "Shop Name is required",
       "shopPhoneRequired": "Shop Phone is required",
       "shopDescriptionRequired": "Shop Description is required"
-    }
+    },
+    "roleDeliveryman": "Delivery person"
   },
   "manager": {
     "title": "ManagerSystem",
@@ -362,6 +411,460 @@
         "badge": "Merchant Store"
       },
       "loadError": "Merchant profile could not be loaded"
+    },
+    "delivery": {
+      "title": "Delivery",
+      "myDeliveries": "My deliveries",
+      "operations": "Delivery operations",
+      "driverSubtitle": "Share your live location, follow the route, and move each package through its next delivery step.",
+      "adminSubtitle": "Review every merchant package, assignment state, live courier position, and delivery timeline.",
+      "anyStatus": "Any status",
+      "refreshDeliveries": "Refresh deliveries",
+      "refresh": "Refresh",
+      "loadError": "Delivery packages could not be loaded",
+      "shareLocationError": "Location could not be shared",
+      "gpsUnavailable": "This browser does not provide GPS location.",
+      "gpsPermissionRequired": "GPS permission is required to share location.",
+      "trackingUpdateError": "Location sharing could not be updated",
+      "statusUpdated": "Delivery status updated",
+      "statusUpdateError": "Delivery status could not be updated",
+      "assignmentRetried": "Assignment retried",
+      "assignmentRetryError": "Assignment could not be retried",
+      "shareLiveLocation": "Share live location",
+      "customerRouteVisible": "Customers can see your latest route.",
+      "locationPaused": "Location sharing is currently paused.",
+      "gps": "GPS",
+      "demoRoute": "Demo route",
+      "pauseDemoRoute": "Pause demo route",
+      "resumeDemoRoute": "Resume demo route",
+      "resetDemoRoute": "Reset demo route",
+      "on": "On",
+      "off": "Off",
+      "trackingRefreshError": "Live location could not be refreshed.",
+      "taskQueueAria": "Delivery task queue",
+      "taskQueue": "Task queue",
+      "packageCount": "{{count}} packages",
+      "packageNumber": "Package #{{id}}",
+      "orderNumber": "Order #{{id}}",
+      "unassignedShop": "Unassigned shop",
+      "noShippingAddress": "No shipping address",
+      "noItems": "No items",
+      "updatedAt": "Updated {{time}}",
+      "emptyPackages": "No delivery packages yet.",
+      "selectedTaskAria": "Selected delivery task",
+      "merchantPackage": "Merchant package",
+      "customer": "Customer",
+      "packageTimeline": "Package timeline",
+      "taskControls": "Task controls",
+      "courierLabel": "Courier",
+      "waitingAssignment": "Waiting for assignment",
+      "deliveryComplete": "Delivery complete",
+      "noFurtherAction": "No further action",
+      "retryAssignment": "Retry assignment",
+      "selectPackage": "Select a package to review its route.",
+      "statuses": {
+        "Preparing": "Preparing",
+        "ReadyForPickup": "Ready for pickup",
+        "PickedUp": "Picked up",
+        "InTransit": "In transit",
+        "Delivered": "Delivered",
+        "Cancelled": "Cancelled"
+      },
+      "nextActions": {
+        "ReadyForPickup": "Mark ready for pickup",
+        "PickedUp": "Confirm pickup",
+        "InTransit": "Start delivery",
+        "Delivered": "Mark delivered"
+      },
+      "invitation": {
+        "title": "Invite delivery person",
+        "subtitle": "Delivery accounts can only be created from an administrator invitation. The recipient receives a time-limited acceptance link.",
+        "email": "Email",
+        "firstName": "First name",
+        "lastName": "Last name",
+        "submit": "Send invitation",
+        "sent": "Delivery invitation sent",
+        "error": "Delivery invitation could not be sent"
+      }
+    },
+    "settlements": {
+      "menu": "Settlement ledger",
+      "eyebrow": "Payments",
+      "title": "Settlement ledger",
+      "subtitle": "Review paid merchant groups, platform-funded subsidies, commission, and pending WeChat profit sharing.",
+      "refresh": "Refresh",
+      "order": "Order",
+      "subtotal": "Product subtotal",
+      "merchantDiscount": "Store discount",
+      "platformSubsidy": "Platform subsidy",
+      "customerPaid": "Customer paid",
+      "commission": "Platform commission",
+      "receivable": "Merchant receivable",
+      "sharingStatus": "Profit sharing",
+      "createdAt": "Created at",
+      "empty": "No paid settlement groups yet.",
+      "loadError": "Settlement ledger could not be loaded",
+      "settlementStatus": "Settlement status",
+      "review": "Needs review",
+      "subsidyStatus": "Subsidy status",
+      "jobAttempts": "Job attempts",
+      "sharingJob": "Sharing",
+      "subsidyJob": "Subsidy",
+      "issue": "Issue"
+    },
+    "refunds": {
+      "menu": "Refund work orders",
+      "eyebrow": "Payments",
+      "title": "Merchant-group refunds",
+      "subtitle": "Return platform commission and subsidies safely before a merchant-group refund reaches the buyer.",
+      "refresh": "Refresh",
+      "scopeTitle": "Full merchant-group refunds only",
+      "scopeDescription": "Each request refunds one paid merchant group. Partial product-return work orders remain a later iteration.",
+      "refundable": "Refundable groups",
+      "active": "Active work orders",
+      "manual": "Manual review",
+      "settlementTab": "Merchant settlements",
+      "workOrderTab": "Refund work orders",
+      "noSettlements": "No merchant settlement groups yet.",
+      "noRefunds": "No refund work orders yet.",
+      "order": "Order",
+      "shop": "Shop",
+      "customerPaid": "Customer paid",
+      "subsidy": "Platform subsidy",
+      "commission": "Platform commission",
+      "settlementStatus": "Settlement",
+      "sharingStatus": "Profit sharing",
+      "action": "Action",
+      "request": "Request refund",
+      "reference": "Refund reference",
+      "amount": "Refund amount",
+      "stage": "Stage",
+      "providerStatus": "Provider status",
+      "createdAt": "Created at",
+      "issue": "Issue",
+      "modalTitle": "Request full merchant-group refund",
+      "modalSummary": "Refund order #{{orderId}} for {{shopName}}: {{amount}}.",
+      "reason": "Refund reason",
+      "reasonRequired": "Enter a refund reason.",
+      "confirm": "Create refund",
+      "cancel": "Cancel",
+      "created": "Refund work order created",
+      "createError": "Refund work order could not be created",
+      "loadError": "Refund data could not be loaded",
+      "subsidyStatus": "Subsidy status",
+      "jobAttempts": "Job attempts",
+      "sharingJob": "Sharing",
+      "subsidyJob": "Subsidy",
+      "refundJob": "Refund",
+      "retrySharing": "Retry sharing",
+      "retrySubsidy": "Retry subsidy",
+      "retryRefund": "Retry refund",
+      "retryQueued": "Payment job retry queued",
+      "retryError": "Payment job retry could not be queued",
+      "viewAudit": "View audit",
+      "auditTitle": "Payment audit timeline",
+      "settlementAuditTitle": "Payment audit for order #{{orderId}} - {{shopName}}",
+      "refundAuditTitle": "Payment audit for refund {{reference}} - {{shopName}}",
+      "auditLoadError": "Unable to load payment audit events.",
+      "auditEmpty": "No payment audit events yet.",
+      "auditEntity": "{{entityType}} · {{entityReference}}",
+      "runMaintenance": "Run payout jobs",
+      "maintenanceSuccess": "Payout maintenance completed.",
+      "maintenanceError": "Unable to run payout maintenance.",
+      "maintenanceResultTitle": "Payout maintenance run completed",
+      "maintenanceResultDescription": "Subsidy records scanned: {{subsidies}}. Profit-sharing records scanned: {{sharing}}. Refund records scanned: {{refunds}}.",
+      "workflow": "Workflow",
+      "settlementJob": "Settlement"
+    },
+    "paymentStatuses": {
+      "PENDING": {
+        "label": "Pending",
+        "description": "Waiting for the next automated job run."
+      },
+      "PROCESSING": {
+        "label": "Processing",
+        "description": "The provider has accepted the request and a follow-up query is pending."
+      },
+      "PENDING_SHARING": {
+        "label": "Pending sharing",
+        "description": "The merchant group is waiting for WeChat profit sharing."
+      },
+      "PENDING_SHARING_RETURN": {
+        "label": "Returning commission",
+        "description": "Commission must be returned before the buyer refund is sent."
+      },
+      "PENDING_REFUND": {
+        "label": "Pending refund",
+        "description": "The refund is ready to be sent to WeChat Pay."
+      },
+      "PENDING_SUBSIDY_RETURN": {
+        "label": "Returning subsidy",
+        "description": "Platform coupon subsidy must be returned before completion."
+      },
+      "PENDING_SUBSIDY": {
+        "label": "Pending subsidy",
+        "description": "Platform coupon subsidy is waiting to be dispatched."
+      },
+      "REFUND_PROCESSING": {
+        "label": "Refund processing",
+        "description": "WeChat Pay is processing the refund."
+      },
+      "REFUND_REQUESTED": {
+        "label": "Refund requested",
+        "description": "A refund work order exists for this merchant group."
+      },
+      "REFUNDED": {
+        "label": "Refunded",
+        "description": "The merchant group refund has completed."
+      },
+      "SHARED": {
+        "label": "Shared",
+        "description": "Profit sharing completed successfully."
+      },
+      "FINISHED": {
+        "label": "Finished",
+        "description": "Provider processing finished successfully."
+      },
+      "SUCCESS": {
+        "label": "Success",
+        "description": "The provider reported success."
+      },
+      "PAID": {
+        "label": "Paid",
+        "description": "The payment has completed."
+      },
+      "EXPIRED": {
+        "label": "Expired",
+        "description": "The payment attempt expired."
+      },
+      "CANCELLED": {
+        "label": "Cancelled",
+        "description": "The payment attempt was cancelled."
+      },
+      "CLOSED": {
+        "label": "Closed",
+        "description": "The provider closed this process; manual recovery is required."
+      },
+      "FAILED": {
+        "label": "Failed",
+        "description": "The provider reported failure; manual review is required."
+      },
+      "FAIL": {
+        "label": "Failed",
+        "description": "The provider reported failure; manual review is required."
+      },
+      "MANUAL_REVIEW": {
+        "label": "Manual review",
+        "description": "Automation stopped here and an operator must review the record."
+      },
+      "SHARING_FAILED": {
+        "label": "Sharing failed",
+        "description": "Profit sharing failed and requires manual recovery."
+      },
+      "PREPARING": {
+        "label": "Preparing",
+        "description": "The payment request is being created; item and coupon reservations have not reached payable status yet."
+      }
+    },
+    "paymentOnboarding": {
+      "menu": "Payment onboarding",
+      "eyebrow": "Payments",
+      "title": "WeChat Pay onboarding",
+      "subtitle": "Track whether your store can accept checkout through the WeChat Pay platform model.",
+      "refresh": "Refresh",
+      "loadError": "Payment onboarding status could not be loaded",
+      "empty": "No merchant onboarding record found.",
+      "statusTitle": "Onboarding status",
+      "checkoutTitle": "Checkout availability",
+      "subMerchantTitle": "Sub-merchant ID",
+      "missingSubMerchantId": "No sub-merchant ID",
+      "checkoutEnabled": "Checkout enabled",
+      "checkoutDisabled": "Checkout disabled",
+      "enabledMessage": "Checkout is enabled",
+      "disabledMessage": "Checkout is disabled",
+      "enabledDescription": "Your products can be purchased through WeChat Pay checkout.",
+      "disabledDescription": "Products can stay visible, but shoppers cannot check out items from this merchant until onboarding is complete.",
+      "controlsTitle": "What this controls",
+      "controlsBody": "The storefront can still display approved products while onboarding is pending, but checkout blocks merchant groups that do not have completed WeChat Pay onboarding and a secondary merchant ID.",
+      "statuses": {
+        "NOT_STARTED": {
+          "label": "Not started",
+          "description": "No WeChat Pay secondary merchant onboarding has been submitted yet."
+        },
+        "PENDING": {
+          "label": "Pending review",
+          "description": "The onboarding application is under review or waiting for required materials."
+        },
+        "COMPLETED": {
+          "label": "Completed",
+          "description": "The store has an active WeChat Pay secondary merchant ID."
+        },
+        "REJECTED": {
+          "label": "Rejected",
+          "description": "Onboarding was rejected and needs administrator follow-up before checkout can open."
+        }
+      }
+    },
+    "merchantCoupons": {
+      "menu": "Store coupons",
+      "eyebrow": "Promotions",
+      "title": "Store coupons",
+      "subtitle": "Create one store-funded discount per shopper checkout. The quote engine automatically selects the strongest eligible coupon."
+    },
+    "platformSettings": {
+      "menu": "Checkout settings",
+      "eyebrow": "Platform",
+      "title": "Checkout settings",
+      "subtitle": "Control the global commission rate and platform-funded coupons. Production payment reconciliation will use these persisted values.",
+      "commissionTitle": "Commission rate",
+      "commissionLabel": "Commission (%)",
+      "saveCommission": "Save commission",
+      "platformCoupons": "Platform coupons",
+      "loadError": "Commission rate could not be loaded",
+      "saved": "Commission rate saved",
+      "saveError": "Commission rate could not be saved"
+    },
+    "inventoryAlerts": {
+      "menu": "Low stock alerts",
+      "eyebrow": "Inventory",
+      "title": "Low stock alerts",
+      "subtitle": "Products appear here when available inventory drops below the configured threshold.",
+      "refresh": "Refresh",
+      "loadError": "Inventory alerts could not be loaded",
+      "empty": "No low stock products.",
+      "product": "Product",
+      "available": "Available",
+      "threshold": "Alert threshold",
+      "status": "Status",
+      "productStatuses": {
+        "Pending": "Pending",
+        "Approved": "Approved",
+        "Rejected": "Rejected"
+      }
+    },
+    "coupons": {
+      "create": "Create coupon",
+      "createTitle": "Create coupon",
+      "editTitle": "Edit coupon",
+      "saved": "Coupon saved",
+      "loadError": "Coupons could not be loaded",
+      "saveError": "Coupon could not be saved",
+      "empty": "No coupons yet.",
+      "name": "Name",
+      "discount": "Discount",
+      "discountType": "Discount type",
+      "fixedAmount": "Fixed CNY amount",
+      "percentage": "Percentage",
+      "percentageValue": "{{value}}%",
+      "percentageInput": "Percentage (0 to 100)",
+      "amountInput": "Discount amount (CNY)",
+      "minimumSpend": "Minimum spend",
+      "minimumSpendInput": "Minimum spend (CNY)",
+      "validity": "Validity",
+      "validityPeriod": "Validity period",
+      "usage": "Usage",
+      "unlimited": "Unlimited",
+      "perUserLimit": "Per-user limit",
+      "totalUsageLimit": "Total usage limit",
+      "perUserUsageLimit": "Per-user usage limit",
+      "status": "Status",
+      "active": "Active",
+      "paused": "Paused",
+      "enabled": "Enabled",
+      "actions": "Actions",
+      "edit": "Edit"
+    },
+    "paymentJobs": {
+      "notRequired": "Not required",
+      "noIssue": "No issue",
+      "attempts": "{{label}}: {{count}} attempts"
+    },
+    "paymentAudit": {
+      "events": {
+        "PAYMENT_ATTEMPT_CREATED": "Payment attempt created",
+        "PAYMENT_ATTEMPT_PAID": "Payment completed",
+        "PAYMENT_ATTEMPT_EXPIRED": "Payment expired",
+        "PAYMENT_REMOTE_MAINTENANCE_FAILED": "Payment reconciliation failed",
+        "PROFIT_SHARING_REMOTE_FAILED": "Profit sharing remote call failed",
+        "PROFIT_SHARING_MANUAL_REVIEW": "Profit sharing sent to manual review",
+        "PROFIT_SHARING_RETRY_QUEUED": "Profit sharing retry queued",
+        "PLATFORM_SUBSIDY_REMOTE_FAILED": "Platform subsidy remote call failed",
+        "PLATFORM_SUBSIDY_MANUAL_REVIEW": "Platform subsidy sent to manual review",
+        "PLATFORM_SUBSIDY_RETRY_QUEUED": "Platform subsidy retry queued",
+        "MERCHANT_GROUP_REFUND_CREATED": "Merchant-group refund created",
+        "MERCHANT_GROUP_REFUND_REMOTE_FAILED": "Merchant-group refund remote call failed",
+        "MERCHANT_GROUP_REFUND_MANUAL_REVIEW": "Merchant-group refund sent to manual review",
+        "MERCHANT_GROUP_REFUND_RETRY_QUEUED": "Merchant-group refund retry queued",
+        "WECHAT_PAYMENT_NOTIFICATION_ACCEPTED": "WeChat notification accepted",
+        "WECHAT_PAYMENT_NOTIFICATION_DUPLICATE_IGNORED": "Duplicate WeChat notification ignored",
+        "WECHAT_PAYMENT_NOTIFICATION_PROCESSED": "WeChat notification processed",
+        "WECHAT_PAYMENT_NOTIFICATION_PROCESSING_FAILED": "WeChat notification processing failed",
+        "ADMIN_PAYMENT_MAINTENANCE_TRIGGERED": "Manual payment maintenance triggered",
+        "ADMIN_PAYOUT_MAINTENANCE_TRIGGERED": "Manual payout maintenance triggered",
+        "PAYMENT_ATTEMPT_CANCELLED": "Payment cancelled",
+        "WECHAT_PAYMENT_NOTIFICATION_REFERENCE_CONFLICT_IGNORED": "WeChat notification reference conflict ignored"
+      },
+      "entity": "{{entityType}} · {{entityReference}}"
+    },
+    "payments": {
+      "menu": "Payment attempts",
+      "eyebrow": "Payments",
+      "title": "Payment attempts",
+      "subtitle": "Monitor WeChat payment attempts, callback processing, and reconciliation issues from one place.",
+      "scopeTitle": "Recent payment operations",
+      "scopeDescription": "Shows the latest 100 payment attempts. Use the audit timeline to inspect callback, reconciliation, and expiry events.",
+      "refresh": "Refresh",
+      "pending": "Pending payments",
+      "paid": "Paid payments",
+      "issues": "Needs attention",
+      "reference": "Reference",
+      "buyer": "Buyer",
+      "order": "Order",
+      "channel": "Provider / channel",
+      "status": "Status",
+      "amount": "Amount",
+      "expiresAt": "Expires at",
+      "paidAt": "Paid at",
+      "latestIssue": "Latest issue",
+      "action": "Action",
+      "viewAudit": "View audit",
+      "empty": "No payment attempts yet.",
+      "loadError": "Unable to load payment attempts.",
+      "auditTitle": "Payment audit for {{reference}}",
+      "auditLoadError": "Unable to load payment audit events.",
+      "runMaintenance": "Run maintenance",
+      "maintenanceSuccess": "Payment maintenance completed.",
+      "maintenanceError": "Unable to run payment maintenance.",
+      "maintenanceResultTitle": "Maintenance run completed",
+      "maintenanceResultDescription": "Inbox callbacks processed: {{notifications}}. Pending payments reconciled: {{payments}}.",
+      "workflow": "Workflow",
+      "paymentAttempt": "Payment attempt"
+    },
+    "paymentStatusLegend": {
+      "title": "Payment status guide",
+      "description": "Payment attempts, refunds, profit sharing, and subsidies use the same colors. Red statuses need operator review before retry.",
+      "ariaLabel": "Payment status examples"
+    },
+    "paymentWorkflow": {
+      "manual-review": {
+        "label": "Needs manual review",
+        "description": "Automation stopped or a retry failed. Review the audit timeline before queueing another retry."
+      },
+      "active": {
+        "label": "Automation active",
+        "description": "Scheduled jobs or provider callbacks are expected to continue this workflow."
+      },
+      "complete": {
+        "label": "Complete",
+        "description": "All required payment workflow steps are in a terminal state."
+      },
+      "idle": {
+        "label": "Not started",
+        "description": "No required payment workflow step has started yet."
+      },
+      "attempts": "{{label}}: {{count}} attempts",
+      "issue": "{{label}} issue: {{message}}",
+      "retryable": "Retry available"
     }
   },
   "checkout": {
@@ -407,6 +910,50 @@
       "cardNumber": "Enter a 16 digit card number.",
       "cvv": "Enter a 3 digit CVV.",
       "expirationDate": "Use MM/YY format."
+    },
+    "cartLoadError": "Unable to load your cart",
+    "shipmentDetails": "Shipment details",
+    "currentUser": "Current user",
+    "noShippingAddress": "No shipping address",
+    "noPaymentMethod": "No payment method selected",
+    "wechat": {
+      "eyebrow": "WeChat Pay",
+      "statusTitle": "WeChat payment status",
+      "statusSubtitle": "Complete payment securely. Your order is created after the callback is verified.",
+      "reservationNote": "Selected items and coupons are reserved for 15 minutes after payment starts.",
+      "chooseChannel": "Choose a WeChat payment method",
+      "nativeTitle": "WeChat QR payment",
+      "nativeSubtitle": "Generate a QR code on desktop and scan it with WeChat.",
+      "h5Title": "WeChat H5 payment",
+      "h5Subtitle": "Continue to WeChat Pay in your mobile browser.",
+      "reviewNote": "The order is created only after the WeChat payment callback is verified.",
+      "startPayment": "Start WeChat payment",
+      "creating": "Creating payment...",
+      "createError": "Unable to create the WeChat payment",
+      "pollError": "Unable to refresh the payment status",
+      "qrError": "Unable to generate the payment QR code",
+      "loading": "Loading payment status...",
+      "reference": "Payment reference",
+      "statusPaid": "Payment successful",
+      "statusExpired": "Payment expired",
+      "statusCancelled": "Payment cancelled",
+      "statusPending": "Waiting for payment",
+      "statusLoading": "Loading",
+      "nativeInstruction": "Scan this QR code with WeChat to complete payment.",
+      "h5Instruction": "Open the WeChat payment page in your mobile browser.",
+      "continueH5": "Continue to WeChat Pay",
+      "expiresIn": "Payment expires in {{countdown}}",
+      "invalidCheckoutUrl": "The payment link is invalid",
+      "refreshStatus": "Refresh status",
+      "cancelPayment": "Cancel payment",
+      "cancelling": "Cancelling...",
+      "cancelError": "Unable to cancel the payment",
+      "qrAlt": "WeChat payment QR code",
+      "onboardingBlocked": "One or more selected items cannot be checked out until the merchant completes WeChat Pay onboarding.",
+      "demoModeNotice": "Local demo mode is enabled. Use this button to simulate a verified WeChat callback and create the order.",
+      "completeDemoPayment": "Complete demo payment",
+      "demoCompleting": "Completing demo payment...",
+      "demoCompleteError": "Unable to complete the demo payment"
     }
   },
   "dashboard": {
@@ -519,5 +1066,51 @@
     "noShops": "No shop revenue yet.",
     "noStoreRevenue": "No store revenue is available yet.",
     "noSystemRevenue": "No system revenue is available yet."
+  },
+  "auth": {
+    "accountSecurity": "Account security",
+    "requestFailed": "Request could not be completed.",
+    "sendLink": "Send link",
+    "passwordMismatch": "Passwords do not match.",
+    "confirmPassword": "Confirm password",
+    "invalidLink": "This link is invalid or incomplete.",
+    "verifying": "Verifying your link...",
+    "backToLogin": "Back to sign in",
+    "phoneNumber": "Phone number",
+    "address": "Address",
+    "forgotPassword": {
+      "title": "Reset your password",
+      "subtitle": "Enter your email address. If it belongs to an account, a reset link will be sent.",
+      "sent": "Check your inbox for the next step."
+    },
+    "resetPassword": {
+      "title": "Choose a new password",
+      "subtitle": "Use at least eight characters and keep it unique to this account.",
+      "submit": "Update password"
+    },
+    "verifyEmail": {
+      "title": "Verify your email",
+      "subtitle": "Email verification protects checkout and account recovery.",
+      "success": "Your email is verified."
+    },
+    "deliveryInvitation": {
+      "eyebrow": "Delivery team",
+      "title": "Accept your invitation",
+      "subtitle": "Create your delivery account. Tracking access is activated only after this invitation is accepted.",
+      "submit": "Create delivery account"
+    }
+  },
+  "notifications": {
+    "eyebrow": "Account",
+    "title": "Notifications",
+    "unreadCount": "{{count}} unread notifications",
+    "refresh": "Refresh",
+    "loadError": "Notifications could not be loaded.",
+    "updateError": "Notification could not be updated.",
+    "loading": "Loading notifications...",
+    "empty": "No notifications yet.",
+    "unread": "Unread",
+    "markRead": "Mark as read",
+    "archive": "Archive"
   }
 }

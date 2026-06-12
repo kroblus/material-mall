@@ -16,7 +16,8 @@
     "allProductsTitle": "Каталог",
     "allProductsSubtitle": "Фильтруйте по настроению, назначению или категории — каждая карточка ведет к понятной истории товара.",
     "showAll": "Показать все",
-    "checkout": "Оформить заказ"
+    "checkout": "Оформить заказ",
+    "loadFailed": "Не удалось загрузить товары. Проверьте API-сервис."
   },
   "profile": {
     "title": "Профиль",
@@ -66,7 +67,8 @@
     "favoriteCustomerOnly": "Избранное доступно для аккаунтов покупателей.",
     "favoriteRemoved": "Удалено из избранного",
     "favoriteAdded": "Добавлено в избранное",
-    "favoriteFailed": "Не удалось изменить избранное. Попробуйте еще раз."
+    "favoriteFailed": "Не удалось изменить избранное. Попробуйте еще раз.",
+    "checkoutUnavailable": "Товар доступен для просмотра, но оплата приостановлена, пока продавец не завершит подключение WeChat Pay."
   },
   "order": {
     "title": "Мои заказы",
@@ -86,7 +88,48 @@
       "product price": "Цена: {{price, currency}}"
     },
     "emptyTitle": "No orders yet",
-    "emptySubtitle": "Your completed purchases will appear here."
+    "emptySubtitle": "Your completed purchases will appear here.",
+    "delivery": {
+      "title": "Ход доставки",
+      "packages": "посылок",
+      "empty": "Посылки появятся после начала обработки заказа.",
+      "selectPackage": "Посылки",
+      "merchantPackage": "Посылка магазина",
+      "courier": "Курьер",
+      "waitingAssignment": "Ожидание назначения курьера",
+      "liveLocation": "Текущее местоположение доставки",
+      "liveLocationSubtitle": "Карта обновляется автоматически, пока открыто это окно.",
+      "trackingError": "Не удалось обновить текущее местоположение.",
+      "timeline": "Ход доставки",
+      "closeDetails": "Закрыть сведения о заказе",
+      "statuses": {
+        "pending": "Ожидает обработки",
+        "processing": "Обрабатывается",
+        "shipped": "Отправлен",
+        "preparing": "Подготавливается",
+        "readyforpickup": "Готов к выдаче курьеру",
+        "pickedup": "Получен курьером",
+        "intransit": "В пути",
+        "delivered": "Доставлен",
+        "cancelled": "Отменен"
+      },
+      "map": {
+        "ariaLabel": "Карта местоположения доставки",
+        "liveLocation": "Текущее местоположение",
+        "sharingPaused": "Передача местоположения приостановлена",
+        "refreshing": "Обновление местоположения...",
+        "waitingLocation": "Ожидание местоположения",
+        "updatedSeconds": "Обновлено {{count}} с назад",
+        "updatedMinutes": "Обновлено {{count}} мин назад",
+        "accuracy": "Точность {{meters}} м",
+        "noGpsFix": "GPS-координаты пока недоступны",
+        "waitingCourier": "Ожидание местоположения курьера",
+        "routeAfterSharing": "Маршрут появится после начала передачи местоположения."
+      }
+    },
+    "eyebrow": "Заказы",
+    "accountLedger": "Сводка заказов",
+    "loadError": "Не удалось загрузить заказы. Проверьте службу API."
   },
   "cart": {
     "title": "Корзина",
@@ -98,7 +141,9 @@
     "removeSelected": "Удалить выбранные",
     "summary": "Order summary",
     "selectedItems": "Selected items",
-    "totalItems": "Total items"
+    "totalItems": "Total items",
+    "checkoutUnavailable": "Некоторые товары видны, но их нельзя оплатить, пока продавец не завершит подключение WeChat Pay.",
+    "itemCheckoutUnavailable": "Оплата у этого продавца приостановлена"
   },
   "login": {
     "title": "Вход в систему",
@@ -115,7 +160,8 @@
       "checkCredentials": "Пожалуйста, проверьте вашу электронную почту и пароль"
     },
     "heroTitle": "Welcome back",
-    "heroSubtitle": "Sign in to keep your cart, orders, and profile close at hand."
+    "heroSubtitle": "Sign in to keep your cart, orders, and profile close at hand.",
+    "forgotPassword": "Забыли пароль?"
   },
   "signup": {
     "title": "Создать аккаунт",
@@ -159,7 +205,8 @@
       "shopDescriptionRequired": "Описание магазина обязательно"
     },
     "heroTitle": "Create your place in the store",
-    "heroSubtitle": "One account for browsing, checkout, orders, and merchant tools."
+    "heroSubtitle": "One account for browsing, checkout, orders, and merchant tools.",
+    "roleDeliveryman": "Курьер"
   },
   "manager": {
     "title": "Управлять",
@@ -347,6 +394,460 @@
         "badge": "Магазин продавца"
       },
       "loadError": "Не удалось загрузить профиль магазина"
+    },
+    "delivery": {
+      "title": "Доставка",
+      "myDeliveries": "Мои доставки",
+      "operations": "Управление доставкой",
+      "driverSubtitle": "Передавайте местоположение, следите за маршрутом и последовательно обновляйте статус каждой посылки.",
+      "adminSubtitle": "Просматривайте посылки магазинов, назначения, местоположение курьеров и ход доставки.",
+      "anyStatus": "Любой статус",
+      "refreshDeliveries": "Обновить доставки",
+      "refresh": "Обновить",
+      "loadError": "Не удалось загрузить посылки",
+      "shareLocationError": "Не удалось передать местоположение",
+      "gpsUnavailable": "Этот браузер не поддерживает GPS.",
+      "gpsPermissionRequired": "Для передачи местоположения требуется доступ к GPS.",
+      "trackingUpdateError": "Не удалось обновить передачу местоположения",
+      "statusUpdated": "Статус доставки обновлен",
+      "statusUpdateError": "Не удалось обновить статус доставки",
+      "assignmentRetried": "Повторное назначение запущено",
+      "assignmentRetryError": "Не удалось повторить назначение",
+      "shareLiveLocation": "Передавать местоположение",
+      "customerRouteVisible": "Покупатели видят ваш последний маршрут.",
+      "locationPaused": "Передача местоположения приостановлена.",
+      "gps": "GPS",
+      "demoRoute": "Демонстрационный маршрут",
+      "pauseDemoRoute": "Приостановить демонстрационный маршрут",
+      "resumeDemoRoute": "Продолжить демонстрационный маршрут",
+      "resetDemoRoute": "Сбросить демонстрационный маршрут",
+      "on": "Вкл.",
+      "off": "Выкл.",
+      "trackingRefreshError": "Не удалось обновить текущее местоположение.",
+      "taskQueueAria": "Очередь задач доставки",
+      "taskQueue": "Очередь задач",
+      "packageCount": "Посылок: {{count}}",
+      "packageNumber": "Посылка #{{id}}",
+      "orderNumber": "Заказ #{{id}}",
+      "unassignedShop": "Магазин не назначен",
+      "noShippingAddress": "Нет адреса доставки",
+      "noItems": "Нет товаров",
+      "updatedAt": "Обновлено {{time}}",
+      "emptyPackages": "Посылок пока нет.",
+      "selectedTaskAria": "Выбранная задача доставки",
+      "merchantPackage": "Посылка магазина",
+      "customer": "Покупатель",
+      "packageTimeline": "Ход доставки",
+      "taskControls": "Управление задачей",
+      "courierLabel": "Курьер",
+      "waitingAssignment": "Ожидание назначения курьера",
+      "deliveryComplete": "Доставка завершена",
+      "noFurtherAction": "Дальнейшие действия не требуются",
+      "retryAssignment": "Повторить назначение",
+      "selectPackage": "Выберите посылку, чтобы просмотреть маршрут.",
+      "statuses": {
+        "Preparing": "Подготавливается",
+        "ReadyForPickup": "Готов к выдаче курьеру",
+        "PickedUp": "Получен курьером",
+        "InTransit": "В пути",
+        "Delivered": "Доставлен",
+        "Cancelled": "Отменен"
+      },
+      "nextActions": {
+        "ReadyForPickup": "Отметить готовность к выдаче",
+        "PickedUp": "Подтвердить получение",
+        "InTransit": "Начать доставку",
+        "Delivered": "Отметить доставку"
+      },
+      "invitation": {
+        "title": "Пригласить курьера",
+        "subtitle": "Аккаунты курьеров создаются только по приглашению администратора.",
+        "email": "Email",
+        "firstName": "Имя",
+        "lastName": "Фамилия",
+        "submit": "Отправить приглашение",
+        "sent": "Приглашение отправлено",
+        "error": "Не удалось отправить приглашение"
+      }
+    },
+    "settlements": {
+      "menu": "Расчеты",
+      "eyebrow": "Платежи",
+      "title": "Реестр расчетов",
+      "subtitle": "Оплаченные заказы, субсидии платформы, комиссия и статус распределения WeChat.",
+      "refresh": "Обновить",
+      "order": "Заказ",
+      "subtotal": "Сумма товаров",
+      "merchantDiscount": "Скидка магазина",
+      "platformSubsidy": "Субсидия платформы",
+      "customerPaid": "Оплачено клиентом",
+      "commission": "Комиссия платформы",
+      "receivable": "К выплате продавцу",
+      "sharingStatus": "Распределение",
+      "createdAt": "Создано",
+      "empty": "Нет оплаченных расчетов.",
+      "loadError": "Не удалось загрузить расчеты",
+      "settlementStatus": "Settlement status",
+      "review": "Needs review",
+      "subsidyStatus": "Статус субсидии",
+      "jobAttempts": "Попытки задач",
+      "sharingJob": "Разделение",
+      "subsidyJob": "Субсидия",
+      "issue": "Проблема"
+    },
+    "refunds": {
+      "menu": "Заявки на возврат",
+      "eyebrow": "Платежи",
+      "title": "Возвраты по группам продавцов",
+      "subtitle": "Безопасно возвращайте комиссию и субсидии платформы и отслеживайте возврат до завершения.",
+      "refresh": "Обновить",
+      "scopeTitle": "Поддерживается полный возврат группы продавца",
+      "scopeDescription": "Каждая заявка возвращает одну оплаченную группу продавца. Частичные возвраты товаров будут добавлены позже.",
+      "refundable": "Доступно для возврата",
+      "active": "Активные заявки",
+      "manual": "Ручная проверка",
+      "settlementTab": "Расчеты продавцов",
+      "workOrderTab": "Заявки на возврат",
+      "noSettlements": "Пока нет групп расчетов.",
+      "noRefunds": "Пока нет заявок на возврат.",
+      "order": "Заказ",
+      "shop": "Магазин",
+      "customerPaid": "Оплачено клиентом",
+      "subsidy": "Субсидия платформы",
+      "commission": "Комиссия платформы",
+      "settlementStatus": "Расчет",
+      "sharingStatus": "Распределение",
+      "action": "Действие",
+      "request": "Оформить возврат",
+      "reference": "Номер возврата",
+      "amount": "Сумма возврата",
+      "stage": "Этап",
+      "providerStatus": "Статус WeChat",
+      "createdAt": "Создано",
+      "issue": "Проблема",
+      "modalTitle": "Оформить полный возврат группы продавца",
+      "modalSummary": "Возврат по заказу #{{orderId}} для {{shopName}}: {{amount}}.",
+      "reason": "Причина возврата",
+      "reasonRequired": "Укажите причину возврата.",
+      "confirm": "Создать заявку",
+      "cancel": "Отмена",
+      "created": "Заявка на возврат создана",
+      "createError": "Не удалось создать заявку на возврат",
+      "loadError": "Не удалось загрузить данные возвратов",
+      "subsidyStatus": "Статус субсидии",
+      "jobAttempts": "Попытки задач",
+      "sharingJob": "Разделение",
+      "subsidyJob": "Субсидия",
+      "refundJob": "Возврат",
+      "retrySharing": "Повторить разделение",
+      "retrySubsidy": "Повторить субсидию",
+      "retryRefund": "Повторить возврат",
+      "retryQueued": "Платежная задача поставлена в повтор",
+      "retryError": "Не удалось поставить платежную задачу в повтор",
+      "viewAudit": "Аудит",
+      "auditTitle": "Журнал аудита платежа",
+      "settlementAuditTitle": "Аудит платежа по заказу #{{orderId}} · {{shopName}}",
+      "refundAuditTitle": "Аудит платежа по возврату {{reference}} · {{shopName}}",
+      "auditLoadError": "Не удалось загрузить события аудита платежей.",
+      "auditEmpty": "Событий аудита платежей пока нет.",
+      "auditEntity": "{{entityType}} · {{entityReference}}",
+      "runMaintenance": "Run payout jobs",
+      "maintenanceSuccess": "Payout maintenance completed.",
+      "maintenanceError": "Unable to run payout maintenance.",
+      "maintenanceResultTitle": "Payout maintenance run completed",
+      "maintenanceResultDescription": "Subsidy records scanned: {{subsidies}}. Profit-sharing records scanned: {{sharing}}. Refund records scanned: {{refunds}}.",
+      "workflow": "Процесс",
+      "settlementJob": "Расчетная группа"
+    },
+    "paymentStatuses": {
+      "PENDING": {
+        "label": "Pending",
+        "description": "Waiting for the next automated job run."
+      },
+      "PROCESSING": {
+        "label": "Processing",
+        "description": "The provider has accepted the request and a follow-up query is pending."
+      },
+      "PENDING_SHARING": {
+        "label": "Pending sharing",
+        "description": "The merchant group is waiting for WeChat profit sharing."
+      },
+      "PENDING_SHARING_RETURN": {
+        "label": "Returning commission",
+        "description": "Commission must be returned before the buyer refund is sent."
+      },
+      "PENDING_REFUND": {
+        "label": "Pending refund",
+        "description": "The refund is ready to be sent to WeChat Pay."
+      },
+      "PENDING_SUBSIDY_RETURN": {
+        "label": "Returning subsidy",
+        "description": "Platform coupon subsidy must be returned before completion."
+      },
+      "PENDING_SUBSIDY": {
+        "label": "Pending subsidy",
+        "description": "Platform coupon subsidy is waiting to be dispatched."
+      },
+      "REFUND_PROCESSING": {
+        "label": "Refund processing",
+        "description": "WeChat Pay is processing the refund."
+      },
+      "REFUND_REQUESTED": {
+        "label": "Refund requested",
+        "description": "A refund work order exists for this merchant group."
+      },
+      "REFUNDED": {
+        "label": "Refunded",
+        "description": "The merchant group refund has completed."
+      },
+      "SHARED": {
+        "label": "Shared",
+        "description": "Profit sharing completed successfully."
+      },
+      "FINISHED": {
+        "label": "Finished",
+        "description": "Provider processing finished successfully."
+      },
+      "SUCCESS": {
+        "label": "Success",
+        "description": "The provider reported success."
+      },
+      "PAID": {
+        "label": "Paid",
+        "description": "The payment has completed."
+      },
+      "EXPIRED": {
+        "label": "Expired",
+        "description": "The payment attempt expired."
+      },
+      "CANCELLED": {
+        "label": "Cancelled",
+        "description": "The payment attempt was cancelled."
+      },
+      "CLOSED": {
+        "label": "Closed",
+        "description": "The provider closed this process; manual recovery is required."
+      },
+      "FAILED": {
+        "label": "Failed",
+        "description": "The provider reported failure; manual review is required."
+      },
+      "FAIL": {
+        "label": "Failed",
+        "description": "The provider reported failure; manual review is required."
+      },
+      "MANUAL_REVIEW": {
+        "label": "Manual review",
+        "description": "Automation stopped here and an operator must review the record."
+      },
+      "SHARING_FAILED": {
+        "label": "Sharing failed",
+        "description": "Profit sharing failed and requires manual recovery."
+      },
+      "PREPARING": {
+        "label": "Подготовка",
+        "description": "Платежный запрос создается; резервы товаров и купонов еще не перешли в ожидающий оплату статус."
+      }
+    },
+    "paymentOnboarding": {
+      "menu": "Payment onboarding",
+      "eyebrow": "Payments",
+      "title": "WeChat Pay onboarding",
+      "subtitle": "Track whether your store can accept checkout through the WeChat Pay platform model.",
+      "refresh": "Refresh",
+      "loadError": "Payment onboarding status could not be loaded",
+      "empty": "No merchant onboarding record found.",
+      "statusTitle": "Onboarding status",
+      "checkoutTitle": "Checkout availability",
+      "subMerchantTitle": "Sub-merchant ID",
+      "missingSubMerchantId": "No sub-merchant ID",
+      "checkoutEnabled": "Checkout enabled",
+      "checkoutDisabled": "Checkout disabled",
+      "enabledMessage": "Checkout is enabled",
+      "disabledMessage": "Checkout is disabled",
+      "enabledDescription": "Your products can be purchased through WeChat Pay checkout.",
+      "disabledDescription": "Products can stay visible, but shoppers cannot check out items from this merchant until onboarding is complete.",
+      "controlsTitle": "What this controls",
+      "controlsBody": "The storefront can still display approved products while onboarding is pending, but checkout blocks merchant groups that do not have completed WeChat Pay onboarding and a secondary merchant ID.",
+      "statuses": {
+        "NOT_STARTED": {
+          "label": "Not started",
+          "description": "No WeChat Pay secondary merchant onboarding has been submitted yet."
+        },
+        "PENDING": {
+          "label": "Pending review",
+          "description": "The onboarding application is under review or waiting for required materials."
+        },
+        "COMPLETED": {
+          "label": "Completed",
+          "description": "The store has an active WeChat Pay secondary merchant ID."
+        },
+        "REJECTED": {
+          "label": "Rejected",
+          "description": "Onboarding was rejected and needs administrator follow-up before checkout can open."
+        }
+      }
+    },
+    "merchantCoupons": {
+      "menu": "Store coupons",
+      "eyebrow": "Promotions",
+      "title": "Store coupons",
+      "subtitle": "Create one store-funded discount per shopper checkout. The quote engine automatically selects the strongest eligible coupon."
+    },
+    "platformSettings": {
+      "menu": "Checkout settings",
+      "eyebrow": "Platform",
+      "title": "Checkout settings",
+      "subtitle": "Control the global commission rate and platform-funded coupons. Production payment reconciliation will use these persisted values.",
+      "commissionTitle": "Commission rate",
+      "commissionLabel": "Commission (%)",
+      "saveCommission": "Save commission",
+      "platformCoupons": "Platform coupons",
+      "loadError": "Commission rate could not be loaded",
+      "saved": "Commission rate saved",
+      "saveError": "Commission rate could not be saved"
+    },
+    "inventoryAlerts": {
+      "menu": "Low stock alerts",
+      "eyebrow": "Inventory",
+      "title": "Low stock alerts",
+      "subtitle": "Products appear here when available inventory drops below the configured threshold.",
+      "refresh": "Refresh",
+      "loadError": "Inventory alerts could not be loaded",
+      "empty": "No low stock products.",
+      "product": "Product",
+      "available": "Available",
+      "threshold": "Alert threshold",
+      "status": "Status",
+      "productStatuses": {
+        "Pending": "Pending",
+        "Approved": "Approved",
+        "Rejected": "Rejected"
+      }
+    },
+    "coupons": {
+      "create": "Create coupon",
+      "createTitle": "Create coupon",
+      "editTitle": "Edit coupon",
+      "saved": "Coupon saved",
+      "loadError": "Coupons could not be loaded",
+      "saveError": "Coupon could not be saved",
+      "empty": "No coupons yet.",
+      "name": "Name",
+      "discount": "Discount",
+      "discountType": "Discount type",
+      "fixedAmount": "Fixed CNY amount",
+      "percentage": "Percentage",
+      "percentageValue": "{{value}}%",
+      "percentageInput": "Percentage (0 to 100)",
+      "amountInput": "Discount amount (CNY)",
+      "minimumSpend": "Minimum spend",
+      "minimumSpendInput": "Minimum spend (CNY)",
+      "validity": "Validity",
+      "validityPeriod": "Validity period",
+      "usage": "Usage",
+      "unlimited": "Unlimited",
+      "perUserLimit": "Per-user limit",
+      "totalUsageLimit": "Total usage limit",
+      "perUserUsageLimit": "Per-user usage limit",
+      "status": "Status",
+      "active": "Active",
+      "paused": "Paused",
+      "enabled": "Enabled",
+      "actions": "Actions",
+      "edit": "Edit"
+    },
+    "paymentJobs": {
+      "notRequired": "Не требуется",
+      "noIssue": "Нет ошибок",
+      "attempts": "{{label}}: {{count}} попыток"
+    },
+    "paymentAudit": {
+      "events": {
+        "PAYMENT_ATTEMPT_CREATED": "Платежная попытка создана",
+        "PAYMENT_ATTEMPT_PAID": "Платеж завершен",
+        "PAYMENT_ATTEMPT_EXPIRED": "Платеж истек",
+        "PAYMENT_REMOTE_MAINTENANCE_FAILED": "Сверка платежа завершилась ошибкой",
+        "PROFIT_SHARING_REMOTE_FAILED": "Удаленный вызов распределения комиссии не удался",
+        "PROFIT_SHARING_MANUAL_REVIEW": "Распределение комиссии отправлено на ручную проверку",
+        "PROFIT_SHARING_RETRY_QUEUED": "Повтор распределения комиссии поставлен в очередь",
+        "PLATFORM_SUBSIDY_REMOTE_FAILED": "Удаленный вызов компенсации платформы не удался",
+        "PLATFORM_SUBSIDY_MANUAL_REVIEW": "Компенсация платформы отправлена на ручную проверку",
+        "PLATFORM_SUBSIDY_RETRY_QUEUED": "Повтор компенсации платформы поставлен в очередь",
+        "MERCHANT_GROUP_REFUND_CREATED": "Возврат по группе продавца создан",
+        "MERCHANT_GROUP_REFUND_REMOTE_FAILED": "Удаленный вызов возврата по группе продавца не удался",
+        "MERCHANT_GROUP_REFUND_MANUAL_REVIEW": "Возврат по группе продавца отправлен на ручную проверку",
+        "MERCHANT_GROUP_REFUND_RETRY_QUEUED": "Повтор возврата по группе продавца поставлен в очередь",
+        "WECHAT_PAYMENT_NOTIFICATION_ACCEPTED": "Уведомление WeChat принято",
+        "WECHAT_PAYMENT_NOTIFICATION_DUPLICATE_IGNORED": "Повторное уведомление WeChat проигнорировано",
+        "WECHAT_PAYMENT_NOTIFICATION_PROCESSED": "Уведомление WeChat обработано",
+        "WECHAT_PAYMENT_NOTIFICATION_PROCESSING_FAILED": "Ошибка обработки уведомления WeChat",
+        "ADMIN_PAYMENT_MAINTENANCE_TRIGGERED": "Manual payment maintenance triggered",
+        "ADMIN_PAYOUT_MAINTENANCE_TRIGGERED": "Manual payout maintenance triggered",
+        "PAYMENT_ATTEMPT_CANCELLED": "Платеж отменен",
+        "WECHAT_PAYMENT_NOTIFICATION_REFERENCE_CONFLICT_IGNORED": "Конфликт ссылки уведомления WeChat проигнорирован"
+      },
+      "entity": "{{entityType}} · {{entityReference}}"
+    },
+    "payments": {
+      "menu": "Платежи",
+      "eyebrow": "Платежи",
+      "title": "Платежные попытки",
+      "subtitle": "Единый мониторинг попыток WeChat Pay, обработки callback и ошибок сверки.",
+      "scopeTitle": "Последние платежные операции",
+      "scopeDescription": "Показывает последние 100 платежных попыток. Журнал аудита помогает проверить callback, сверку и истечение оплаты.",
+      "refresh": "Обновить",
+      "pending": "Ожидают оплаты",
+      "paid": "Оплачены",
+      "issues": "Требуют внимания",
+      "reference": "Ссылка платежа",
+      "buyer": "Покупатель",
+      "order": "Заказ",
+      "channel": "Провайдер / канал",
+      "status": "Статус",
+      "amount": "Сумма",
+      "expiresAt": "Истекает",
+      "paidAt": "Оплачено",
+      "latestIssue": "Последняя проблема",
+      "action": "Действие",
+      "viewAudit": "Аудит",
+      "empty": "Платежных попыток пока нет.",
+      "loadError": "Не удалось загрузить платежные попытки.",
+      "auditTitle": "Аудит платежа {{reference}}",
+      "auditLoadError": "Не удалось загрузить события аудита платежей.",
+      "runMaintenance": "Run maintenance",
+      "maintenanceSuccess": "Payment maintenance completed.",
+      "maintenanceError": "Unable to run payment maintenance.",
+      "maintenanceResultTitle": "Maintenance run completed",
+      "maintenanceResultDescription": "Inbox callbacks processed: {{notifications}}. Pending payments reconciled: {{payments}}.",
+      "workflow": "Процесс",
+      "paymentAttempt": "Попытка оплаты"
+    },
+    "paymentStatusLegend": {
+      "title": "Справка по статусам платежей",
+      "description": "Платежи, возвраты, распределение выручки и субсидии используют одни цвета. Красные статусы требуют проверки оператором перед повтором.",
+      "ariaLabel": "Примеры статусов платежей"
+    },
+    "paymentWorkflow": {
+      "manual-review": {
+        "label": "Нужна ручная проверка",
+        "description": "Автоматизация остановилась. Проверьте аудит перед повтором."
+      },
+      "active": {
+        "label": "Автоматизация активна",
+        "description": "Плановые задания или callback провайдера продолжат процесс."
+      },
+      "complete": {
+        "label": "Завершено",
+        "description": "Все обязательные шаги платежного процесса завершены."
+      },
+      "idle": {
+        "label": "Не начато",
+        "description": "Обязательные шаги платежного процесса еще не начались."
+      },
+      "attempts": "{{label}}: попыток {{count}}",
+      "issue": "Проблема {{label}}: {{message}}",
+      "retryable": "Можно повторить"
     }
   },
   "category": {
@@ -362,7 +863,9 @@
   },
   "common": {
     "close": "Закрыть",
-    "more": "еще"
+    "more": "еще",
+    "retry": "Повторить",
+    "skipToMain": "Перейти к основному содержимому"
   },
   "checkout": {
     "title": "Checkout",
@@ -407,6 +910,50 @@
       "cardNumber": "Enter a 16 digit card number.",
       "cvv": "Enter a 3 digit CVV.",
       "expirationDate": "Use MM/YY format."
+    },
+    "cartLoadError": "Unable to load your cart",
+    "shipmentDetails": "Shipment details",
+    "currentUser": "Current user",
+    "noShippingAddress": "No shipping address",
+    "noPaymentMethod": "No payment method selected",
+    "wechat": {
+      "eyebrow": "WeChat Pay",
+      "statusTitle": "WeChat payment status",
+      "statusSubtitle": "Complete payment securely. Your order is created after the callback is verified.",
+      "reservationNote": "Selected items and coupons are reserved for 15 minutes after payment starts.",
+      "chooseChannel": "Choose a WeChat payment method",
+      "nativeTitle": "WeChat QR payment",
+      "nativeSubtitle": "Generate a QR code on desktop and scan it with WeChat.",
+      "h5Title": "WeChat H5 payment",
+      "h5Subtitle": "Continue to WeChat Pay in your mobile browser.",
+      "reviewNote": "The order is created only after the WeChat payment callback is verified.",
+      "startPayment": "Start WeChat payment",
+      "creating": "Creating payment...",
+      "createError": "Unable to create the WeChat payment",
+      "pollError": "Unable to refresh the payment status",
+      "qrError": "Unable to generate the payment QR code",
+      "loading": "Loading payment status...",
+      "reference": "Payment reference",
+      "statusPaid": "Payment successful",
+      "statusExpired": "Payment expired",
+      "statusPending": "Waiting for payment",
+      "statusLoading": "Loading",
+      "nativeInstruction": "Scan this QR code with WeChat to complete payment.",
+      "h5Instruction": "Open the WeChat payment page in your mobile browser.",
+      "continueH5": "Continue to WeChat Pay",
+      "expiresIn": "Payment expires in {{countdown}}",
+      "invalidCheckoutUrl": "The payment link is invalid",
+      "refreshStatus": "Refresh status",
+      "qrAlt": "WeChat payment QR code",
+      "statusCancelled": "Платеж отменен",
+      "cancelPayment": "Отменить платеж",
+      "cancelling": "Отмена...",
+      "cancelError": "Не удалось отменить платеж",
+      "onboardingBlocked": "Один или несколько выбранных товаров нельзя оплатить, пока продавец не завершит подключение WeChat Pay.",
+      "demoModeNotice": "Локальный демо-режим включен. Используйте эту кнопку, чтобы имитировать проверенный callback WeChat и создать заказ.",
+      "completeDemoPayment": "Завершить демо-платеж",
+      "demoCompleting": "Завершение демо-платежа...",
+      "demoCompleteError": "Не удалось завершить демо-платеж"
     }
   },
   "dashboard": {
@@ -519,5 +1066,51 @@
     "noShops": "Пока нет выручки по магазинам.",
     "noStoreRevenue": "Пока нет выручки магазина.",
     "noSystemRevenue": "Пока нет системной выручки."
+  },
+  "auth": {
+    "accountSecurity": "Безопасность аккаунта",
+    "requestFailed": "Не удалось выполнить запрос.",
+    "sendLink": "Отправить ссылку",
+    "passwordMismatch": "Пароли не совпадают.",
+    "confirmPassword": "Подтвердите пароль",
+    "invalidLink": "Ссылка недействительна или неполная.",
+    "verifying": "Проверяем ссылку...",
+    "backToLogin": "Вернуться ко входу",
+    "phoneNumber": "Телефон",
+    "address": "Адрес",
+    "forgotPassword": {
+      "title": "Сброс пароля",
+      "subtitle": "Введите email. Если аккаунт существует, мы отправим ссылку.",
+      "sent": "Проверьте почту."
+    },
+    "resetPassword": {
+      "title": "Новый пароль",
+      "subtitle": "Используйте не менее восьми символов.",
+      "submit": "Обновить пароль"
+    },
+    "verifyEmail": {
+      "title": "Подтвердите email",
+      "subtitle": "Подтверждение email защищает оплату и восстановление.",
+      "success": "Email подтверждён."
+    },
+    "deliveryInvitation": {
+      "eyebrow": "Команда доставки",
+      "title": "Принять приглашение",
+      "subtitle": "Создайте аккаунт курьера. Доступ к трекингу появится после принятия.",
+      "submit": "Создать аккаунт курьера"
+    }
+  },
+  "notifications": {
+    "eyebrow": "Account",
+    "title": "Notifications",
+    "unreadCount": "{{count}} unread notifications",
+    "refresh": "Refresh",
+    "loadError": "Notifications could not be loaded.",
+    "updateError": "Notification could not be updated.",
+    "loading": "Loading notifications...",
+    "empty": "No notifications yet.",
+    "unread": "Unread",
+    "markRead": "Mark as read",
+    "archive": "Archive"
   }
 }

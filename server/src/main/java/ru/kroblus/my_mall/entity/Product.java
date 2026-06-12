@@ -44,6 +44,12 @@ public class Product {
     private Integer stockQuantity;
 
     @Column(nullable = false)
+    private Integer lowStockThreshold = 10;
+
+    @Column(nullable = false)
+    private Boolean lowStockAlertActive = false;
+
+    @Column(nullable = false)
     private Integer sales;
 
     @Column(nullable = false)

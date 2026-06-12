@@ -32,6 +32,8 @@ public class ProductDTO {
 
     private Integer stockQuantity;
 
+    private Integer lowStockThreshold;
+
     @NotNull
     private Integer sales;
 

@@ -15,7 +15,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.Map;
 import org.springframework.web.servlet.HandlerMapping;
-import ru.kroblus.my_mall.service.CategoryService;
+import ru.kroblus.my_mall.service.catalog.CategoryService;
 
 
 /**

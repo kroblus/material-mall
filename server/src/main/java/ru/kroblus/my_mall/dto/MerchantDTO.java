@@ -29,6 +29,11 @@ public class MerchantDTO {
 
     private String reviewNote;
 
+    private String paymentOnboardingStatus;
+
+    @Size(max = 32)
+    private String wechatSubMerchantId;
+
     @NotNull
     private Integer user;
 

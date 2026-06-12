@@ -46,6 +46,12 @@ public class Merchant {
     @Column(columnDefinition = "longtext")
     private String reviewNote;
 
+    @Column(nullable = false, length = 40)
+    private String paymentOnboardingStatus = "NOT_STARTED";
+
+    @Column(length = 32)
+    private String wechatSubMerchantId;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
     private AppUser user;

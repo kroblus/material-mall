@@ -1,8 +1,10 @@
-const fs = require('fs');
-const http = require('http');
-const path = require('path');
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const buildDir = path.resolve(__dirname, '..', 'build');
+const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
+const buildDir = path.resolve(currentDirectory, '..', 'build', 'client');
 const port = Number(process.env.PORT || 4173);
 
 const mimeTypes = {

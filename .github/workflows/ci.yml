@@ -1,0 +1,156 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=low
+      - run: npm run typecheck
+      - run: npm run check:route-modules
+      - run: npm run check:structure
+      - run: npm run check:backend-structure
+      - run: npm run check:deployment
+      - run: npm run check:i18n
+      - run: npm test
+      - run: npm run build
+      - run: npm run check:bundle-budget
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
+
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: mall
+          MYSQL_ROOT_PASSWORD: test-password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -ptest-password"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      JDBC_DATABASE_URL: jdbc:mysql://127.0.0.1:3306/mall?serverTimezone=UTC
+      JDBC_DATABASE_USERNAME: root
+      JDBC_DATABASE_PASSWORD: test-password
+      APP_ALLOWED_ORIGINS: https://shop.example.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+      - run: chmod +x server/mvnw
+      - run: ./mvnw -q verify
+        working-directory: server
+      - name: Confirm Testcontainers migration test ran
+        working-directory: server
+        run: |
+          REPORT=target/surefire-reports/TEST-ru.kroblus.my_mall.integration.FlywaySchemaContainerTest.xml
+          test -f "$REPORT"
+          if grep -Eq 'skipped="[1-9][0-9]*"' "$REPORT"; then
+            cat "$REPORT"
+            exit 1
+          fi
+      - run: ./mvnw -q -DskipTests package
+        working-directory: server
+      - name: Verify Flyway empty-database startup
+        working-directory: server
+        run: |
+          java -jar target/*.jar --spring.profiles.active=production > app.log 2>&1 &
+          APP_PID=$!
+          trap "kill $APP_PID" EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8080/actuator/health; then
+              exit 0
+            fi
+            sleep 2
+          done
+          cat app.log
+          exit 1
+
+  fullstack-e2e:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: mall
+          MYSQL_ROOT_PASSWORD: test-password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -ptest-password"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      JDBC_DATABASE_URL: jdbc:mysql://127.0.0.1:3306/mall?serverTimezone=UTC
+      JDBC_DATABASE_USERNAME: root
+      JDBC_DATABASE_PASSWORD: test-password
+      APP_ALLOWED_ORIGINS: http://127.0.0.1:4173
+      E2E_API_PROXY_TARGET: http://127.0.0.1:8080
+      E2E_FULLSTACK: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: chmod +x server/mvnw
+      - run: ./mvnw -q -DskipTests package
+        working-directory: server
+      - run: sudo apt-get update && sudo apt-get install -y default-mysql-client
+      - name: Run seeded role browser smoke
+        run: |
+          java -jar server/target/my-mall-0.0.1-SNAPSHOT.jar > server/fullstack-api.log 2>&1 &
+          API_PID=$!
+          trap "kill $API_PID" EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8080/actuator/health; then
+              break
+            fi
+            if [ "$attempt" = 30 ]; then
+              cat server/fullstack-api.log
+              exit 1
+            fi
+            sleep 2
+          done
+          mysql --host=127.0.0.1 --user=root --password=test-password mall < server/scripts/seed-demo-data.sql
+          npm run test:e2e:fullstack
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: fullstack-playwright-report
+          path: |
+            playwright-report/
+            server/fullstack-api.log
+          retention-days: 14

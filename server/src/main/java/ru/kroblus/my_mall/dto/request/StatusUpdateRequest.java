@@ -7,4 +7,7 @@ import lombok.Setter;
 @Setter
 public class StatusUpdateRequest {
     private String status;
+    private String reviewNote;
+    private Integer deliveryPersonId;
+    private String wechatSubMerchantId;
 }

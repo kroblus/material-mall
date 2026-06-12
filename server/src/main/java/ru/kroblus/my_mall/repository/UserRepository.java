@@ -10,4 +10,6 @@ public interface UserRepository extends JpaRepository<AppUser, Integer> {
 
     AppUser findByEmail(String email);
 
+    AppUser findFirstByEmailIgnoreCase(String email);
+
 }

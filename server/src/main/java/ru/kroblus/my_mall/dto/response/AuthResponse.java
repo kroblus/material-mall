@@ -14,4 +14,5 @@ public class AuthResponse {
     private String shopName;
     private String shopStatus;
     private String reviewNote;
+    private Integer deliveryPersonId;
 }

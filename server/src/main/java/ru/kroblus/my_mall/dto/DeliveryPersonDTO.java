@@ -15,6 +15,10 @@ public class DeliveryPersonDTO {
 
     private OffsetDateTime createdAt;
 
+    private Boolean trackingEnabled;
+
+    private String trackingMode;
+
     private Integer user;
 
     private String userName;

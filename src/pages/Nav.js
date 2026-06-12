@@ -8,6 +8,7 @@ import { IconButton, Badge, Avatar, Container, Button, Collapse, Stack, Typograp
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCartOutlined';
 import DescriptionIcon from '@mui/icons-material/DescriptionOutlined';
 import PersonIcon from '@mui/icons-material/PersonOutlined';
+import NotificationsOutlinedIcon from '@mui/icons-material/NotificationsOutlined';
 import SearchIcon from '@mui/icons-material/Search';
 import StorefrontRoundedIcon from '@mui/icons-material/StorefrontRounded';
 import { Link as RouterLink, useNavigate } from "react-router-dom";
@@ -17,6 +18,7 @@ import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import { fetchCart } from '../api/cart';
 import { setCartItems } from '../redux/reducers/cartSlice';
+import { fetchNotifications } from '../api/notifications';
 
 const NavAction = styled(IconButton)(({ theme }) => ({
     marginLeft: 6,
@@ -36,12 +38,17 @@ const Nav = ({ setProducts, products = [] }) => {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const { t, i18n } = useTranslation();
-    const { role, user } = useSelector(state => state.user);
+    const { role, user, sessionChecked } = useSelector(state => state.user);
     const cartItems = useSelector(state => state.cart.items);
     const theme = useTheme();
     const [showMobileSearch, setShowMobileSearch] = React.useState(false);
+    const [unreadNotifications, setUnreadNotifications] = React.useState(0);
+    const [pendingAccountNavigation, setPendingAccountNavigation] = React.useState(false);
     const totalItems = cartItems.reduce((sum, item) => sum + Number(item.quantity || 0), 0);
     const canSearch = typeof setProducts === 'function';
+    const accountPath = React.useMemo(() => (
+        !role ? '/login' : role === 'user' ? '/dashboard' : '/layout'
+    ), [role]);
 
     React.useEffect(() => {
         if (!user?.userId) return;
@@ -50,9 +57,30 @@ const Nav = ({ setProducts, products = [] }) => {
             .catch(console.error);
     }, [dispatch, user?.userId]);
 
+    React.useEffect(() => {
+        if (!user?.userId) {
+            setUnreadNotifications(0);
+            return;
+        }
+        fetchNotifications()
+            .then((notifications) => setUnreadNotifications(
+                notifications.filter((notification) => !notification.readAt).length
+            ))
+            .catch(() => setUnreadNotifications(0));
+    }, [user?.userId]);
+
+    React.useEffect(() => {
+        if (!pendingAccountNavigation || !sessionChecked) return;
+        setPendingAccountNavigation(false);
+        navigate(accountPath);
+    }, [accountPath, navigate, pendingAccountNavigation, sessionChecked]);
+
     const goAccount = () => {
-        if (!role) return navigate('/login');
-        navigate(role === 'user' ? '/dashboard' : '/layout');
+        if (!sessionChecked) {
+            setPendingAccountNavigation(true);
+            return;
+        }
+        navigate(accountPath);
     };
 
     return (
@@ -125,6 +153,14 @@ const Nav = ({ setProducts, products = [] }) => {
                             <NavAction component={RouterLink} to="/order" aria-label={t('order.title', 'Orders')}>
                                 <DescriptionIcon />
                             </NavAction>
+
+                            {role ? (
+                                <NavAction component={RouterLink} to="/notifications" aria-label={t('notifications.title', 'Notifications')}>
+                                    <Badge badgeContent={unreadNotifications} color="secondary">
+                                        <NotificationsOutlinedIcon />
+                                    </Badge>
+                                </NavAction>
+                            ) : null}
 
                             <NavAction onClick={goAccount} aria-label={t('dashboard.title', 'Account dashboard')}>
                                 <Avatar sx={{ width: 28, height: 28, bgcolor: 'primary.main' }}>

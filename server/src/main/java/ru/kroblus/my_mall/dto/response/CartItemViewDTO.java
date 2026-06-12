@@ -15,4 +15,8 @@ public class CartItemViewDTO {
     private BigDecimal price;
     private Integer stock;
     private Integer quantity;
+    private Integer merchantId;
+    private String shopName;
+    private String paymentOnboardingStatus;
+    private Boolean merchantCheckoutEnabled;
 }

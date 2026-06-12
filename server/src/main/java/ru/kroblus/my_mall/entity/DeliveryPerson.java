@@ -33,11 +33,20 @@ public class DeliveryPerson {
     @Column
     private OffsetDateTime createdAt;
 
+    @Column
+    private Boolean trackingEnabled;
+
+    @Column(length = 20)
+    private String trackingMode;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
     private AppUser user;
 
     @OneToMany(mappedBy = "deliveryPerson")
     private Set<DeliveryPackage> deliveryPackages;
+
+    @OneToMany(mappedBy = "deliveryPerson")
+    private Set<DeliveryLocationPoint> locationPoints;
 
 }

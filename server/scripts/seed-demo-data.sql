@@ -1,18 +1,39 @@
 -- Development-only demo content. Run after reset-schema.sql and one backend
--- startup with spring.jpa.hibernate.ddl-auto=update.
+-- startup so Flyway has applied the baseline schema.
 
 SET FOREIGN_KEY_CHECKS = 0;
 
 DELETE FROM `product_reviews`;
+DELETE FROM `notifications`;
+DELETE FROM `auth_tokens`;
+DELETE FROM `inventory_reservations`;
+DELETE FROM `merchant_refund_records`;
+DELETE FROM `platform_subsidy_records`;
+DELETE FROM `profit_sharing_records`;
+DELETE FROM `merchant_order_groups`;
+DELETE FROM `audit_events`;
+DELETE FROM `payment_attempt_coupons`;
+DELETE FROM `payment_attempt_items`;
+DELETE FROM `wechat_payment_notification_inbox`;
+DELETE FROM `payment_attempts`;
+DELETE FROM `coupon_redemptions`;
+DELETE FROM `coupons`;
+DELETE FROM `product_favorites`;
+DELETE FROM `product_history`;
+DELETE FROM `delivery_location_points`;
+DELETE FROM `delivery_events`;
 DELETE FROM `order_items`;
+DELETE FROM `delivery_packages`;
 DELETE FROM `cart_items`;
 DELETE FROM `orders`;
 DELETE FROM `carts`;
 DELETE FROM `products`;
 DELETE FROM `categories`;
+DELETE FROM `delivery_people`;
 DELETE FROM `merchants`;
 DELETE FROM `admins`;
 DELETE FROM `users`;
+DELETE FROM `platform_settings`;
 
 ALTER TABLE `users` AUTO_INCREMENT = 1;
 ALTER TABLE `admins` AUTO_INCREMENT = 1;
@@ -23,25 +44,55 @@ ALTER TABLE `carts` AUTO_INCREMENT = 1;
 ALTER TABLE `cart_items` AUTO_INCREMENT = 1;
 ALTER TABLE `orders` AUTO_INCREMENT = 1;
 ALTER TABLE `order_items` AUTO_INCREMENT = 1;
+ALTER TABLE `delivery_people` AUTO_INCREMENT = 1;
+ALTER TABLE `delivery_packages` AUTO_INCREMENT = 1;
+ALTER TABLE `delivery_events` AUTO_INCREMENT = 1;
 ALTER TABLE `product_reviews` AUTO_INCREMENT = 1;
+ALTER TABLE `notifications` AUTO_INCREMENT = 1;
+ALTER TABLE `auth_tokens` AUTO_INCREMENT = 1;
+ALTER TABLE `inventory_reservations` AUTO_INCREMENT = 1;
+ALTER TABLE `merchant_refund_records` AUTO_INCREMENT = 1;
+ALTER TABLE `platform_subsidy_records` AUTO_INCREMENT = 1;
+ALTER TABLE `profit_sharing_records` AUTO_INCREMENT = 1;
+ALTER TABLE `merchant_order_groups` AUTO_INCREMENT = 1;
+ALTER TABLE `audit_events` AUTO_INCREMENT = 1;
+ALTER TABLE `payment_attempt_coupons` AUTO_INCREMENT = 1;
+ALTER TABLE `payment_attempt_items` AUTO_INCREMENT = 1;
+ALTER TABLE `wechat_payment_notification_inbox` AUTO_INCREMENT = 1;
+ALTER TABLE `payment_attempts` AUTO_INCREMENT = 1;
+ALTER TABLE `coupon_redemptions` AUTO_INCREMENT = 1;
+ALTER TABLE `coupons` AUTO_INCREMENT = 1;
+ALTER TABLE `product_favorites` AUTO_INCREMENT = 1;
+ALTER TABLE `product_history` AUTO_INCREMENT = 1;
+ALTER TABLE `delivery_location_points` AUTO_INCREMENT = 1;
+ALTER TABLE `platform_settings` AUTO_INCREMENT = 1;
 
 SET FOREIGN_KEY_CHECKS = 1;
 
 INSERT INTO `users`
-    (`user_id`, `first_name`, `last_name`, `email`, `password`, `address`, `phone_number`, `created_at`)
+    (`user_id`, `first_name`, `last_name`, `email`, `password`, `address`, `phone_number`, `created_at`, `email_verified`, `email_verified_at`)
 VALUES
-    (1, 'Ada', 'Admin', 'admin@example.com', 'password', '88 Harbor Road, Shanghai', '13800000001', NOW()),
-    (2, 'Mina', 'Stone', 'merchant@example.com', 'password', '22 Market Lane, Shanghai', '13800000002', NOW()),
-    (3, 'Leo', 'Buyer', 'buyer@example.com', 'password', '19 Garden Street, Shanghai', '13800000003', NOW()),
-    (4, 'Noah', 'Craft', 'merchant2@example.com', 'password', '51 Studio Avenue, Shanghai', '13800000004', NOW());
+    (1, 'Ada', 'Admin', 'admin@example.com', '$2a$10$CWHUKZWHk2alub539EnbvOeJ/hgu0FFxzIRHDot19eCmo33C7p5EC', '88 Harbor Road, Shanghai', '13800000001', NOW(), TRUE, NOW()),
+    (2, 'Mina', 'Stone', 'merchant@example.com', '$2a$10$CWHUKZWHk2alub539EnbvOeJ/hgu0FFxzIRHDot19eCmo33C7p5EC', '22 Market Lane, Shanghai', '13800000002', NOW(), TRUE, NOW()),
+    (3, 'Leo', 'Buyer', 'buyer@example.com', '$2a$10$CWHUKZWHk2alub539EnbvOeJ/hgu0FFxzIRHDot19eCmo33C7p5EC', '19 Garden Street, Shanghai', '13800000003', NOW(), TRUE, NOW()),
+    (4, 'Noah', 'Craft', 'merchant2@example.com', '$2a$10$CWHUKZWHk2alub539EnbvOeJ/hgu0FFxzIRHDot19eCmo33C7p5EC', '51 Studio Avenue, Shanghai', '13800000004', NOW(), TRUE, NOW()),
+    (5, 'Drew', 'Driver', 'driver@example.com', '$2a$10$CWHUKZWHk2alub539EnbvOeJ/hgu0FFxzIRHDot19eCmo33C7p5EC', '8 Dispatch Road, Shanghai', '13800000005', NOW(), TRUE, NOW());
 
 INSERT INTO `admins` (`admin_id`, `user_id`) VALUES (1, 1);
 
-INSERT INTO `merchants`
-    (`merchant_id`, `shop_name`, `shop_phone`, `shop_description`, `shop_status`, `submitted_at`, `reviewed_at`, `review_note`, `user_id`)
+INSERT INTO `platform_settings` (`platform_setting_id`, `setting_key`, `setting_value`, `updated_at`)
+VALUES (1, 'commission-rate', '0.10', NOW());
+
+INSERT INTO `delivery_people`
+    (`delivery_person_id`, `active`, `tracking_enabled`, `tracking_mode`, `created_at`, `user_id`)
 VALUES
-    (1, 'Northline Goods', '021-6600-1001', 'Approved storefront for curated everyday goods.', 'Approved', NOW(), NOW(), NULL, 2),
-    (2, 'Quiet Craft Supply', '021-6600-1002', 'Approved storefront for tools, desk pieces, and compact home essentials.', 'Approved', NOW(), NOW(), NULL, 4);
+    (1, TRUE, FALSE, 'Gps', NOW(), 5);
+
+INSERT INTO `merchants`
+    (`merchant_id`, `shop_name`, `shop_phone`, `shop_description`, `shop_status`, `submitted_at`, `reviewed_at`, `review_note`, `payment_onboarding_status`, `wechat_sub_merchant_id`, `user_id`)
+VALUES
+    (1, 'Northline Goods', '021-6600-1001', 'Approved storefront for curated everyday goods.', 'Approved', NOW(), NOW(), NULL, 'COMPLETED', 'DEMO_SUB_MCHID_0001', 2),
+    (2, 'Quiet Craft Supply', '021-6600-1002', 'Approved storefront for tools, desk pieces, and compact home essentials.', 'Approved', NOW(), NOW(), NULL, 'COMPLETED', 'DEMO_SUB_MCHID_0002', 4);
 
 INSERT INTO `categories` (`category_id`, `category_name`) VALUES
     (1, 'Home'),

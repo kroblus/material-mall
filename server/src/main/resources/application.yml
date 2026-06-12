@@ -2,13 +2,13 @@ spring:
   datasource:
     url: ${JDBC_DATABASE_URL:jdbc:mysql://localhost:3306/mall?serverTimezone=UTC}
     username: ${JDBC_DATABASE_USERNAME:root}
-    password: ${JDBC_DATABASE_PASSWORD:}
+    password: ${JDBC_DATABASE_PASSWORD:123456}
     hikari:
       connection-timeout: 30000
       maximum-pool-size: 10
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: validate
     open-in-view: false
     properties:
       hibernate:
@@ -17,6 +17,66 @@ spring:
             non_contextual_creation: true
         id:
           new_generator_mappings: true
+  flyway:
+    enabled: true
+    baseline-on-migrate: ${FLYWAY_BASELINE_ON_MIGRATE:true}
+  session:
+    store-type: jdbc
+    jdbc:
+      initialize-schema: never
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:1025}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${SMTP_AUTH:false}
+          starttls:
+            enable: ${SMTP_STARTTLS:false}
+server:
+  forward-headers-strategy: ${SERVER_FORWARD_HEADERS_STRATEGY:framework}
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        secure: ${SESSION_COOKIE_SECURE:false}
+        same-site: lax
+app:
+  frontend-url: ${APP_FRONTEND_URL:http://localhost:3000}
+  mail:
+    enabled: ${APP_MAIL_ENABLED:false}
+    log-links: ${APP_MAIL_LOG_LINKS:false}
+    from: ${APP_MAIL_FROM:no-reply@example.com}
+  auth:
+    token-cleanup-cron: ${AUTH_TOKEN_CLEANUP_CRON:0 30 3 * * *}
+  security:
+    allowed-origins: ${APP_ALLOWED_ORIGINS:http://localhost:3000}
+  delivery:
+    location-cleanup-cron: ${DELIVERY_LOCATION_CLEANUP_CRON:0 15 3 * * *}
+  payment:
+    reconciliation-cron: ${PAYMENT_RECONCILIATION_CRON:0 * * * * *}
+    notification-processing-cron: ${PAYMENT_NOTIFICATION_PROCESSING_CRON:*/5 * * * * *}
+    profit-sharing-cron: ${PAYMENT_PROFIT_SHARING_CRON:*/30 * * * * *}
+    profit-sharing-delay-seconds: ${PAYMENT_PROFIT_SHARING_DELAY_SECONDS:30}
+    subsidy-cron: ${PAYMENT_SUBSIDY_CRON:*/15 * * * * *}
+    refund-cron: ${PAYMENT_REFUND_CRON:0 * * * * *}
+  wechat-pay:
+    enabled: ${APP_WECHAT_PAY_ENABLED:false}
+    demo-mode: ${APP_WECHAT_PAY_DEMO_MODE:false}
+    merchant-id: ${WECHAT_PAY_MERCHANT_ID:}
+    app-id: ${WECHAT_PAY_APP_ID:}
+    merchant-serial-number: ${WECHAT_PAY_MERCHANT_SERIAL_NUMBER:}
+    merchant-private-key-path: ${WECHAT_PAY_MERCHANT_PRIVATE_KEY_PATH:}
+    wechat-pay-public-key-id: ${WECHAT_PAY_PUBLIC_KEY_ID:}
+    wechat-pay-public-key-path: ${WECHAT_PAY_PUBLIC_KEY_PATH:}
+    api-v3-key: ${WECHAT_PAY_API_V3_KEY:}
+    notify-url: ${WECHAT_PAY_NOTIFY_URL:https://api.example.com/api/payments/wechat/notify}
+    storefront-url: ${APP_FRONTEND_URL:http://localhost:3000}
+    platform-merchant-name: ${WECHAT_PAY_PLATFORM_MERCHANT_NAME:}
+    api-base-url: ${WECHAT_PAY_API_BASE_URL:https://api.mch.weixin.qq.com}
+    device-id: ${WECHAT_PAY_DEVICE_ID:ONLINE_STONE_WEB}
 error:
   handling:
     http-status-in-json-response: true
@@ -29,3 +89,7 @@ error:
       UserEmailUnique: USER_EMAIL_UNIQUE
 springdoc:
   pathsToMatch: /api/**
+management:
+  health:
+    mail:
+      enabled: ${MANAGEMENT_HEALTH_MAIL_ENABLED:false}

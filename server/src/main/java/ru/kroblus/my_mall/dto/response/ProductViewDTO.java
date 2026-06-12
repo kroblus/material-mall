@@ -22,6 +22,8 @@ public class ProductViewDTO {
     private Integer merchantId;
     private String shopName;
     private String shopStatus;
+    private String paymentOnboardingStatus;
+    private Boolean merchantCheckoutEnabled;
     private OffsetDateTime submittedAt;
     private OffsetDateTime reviewedAt;
     private String reviewNote;

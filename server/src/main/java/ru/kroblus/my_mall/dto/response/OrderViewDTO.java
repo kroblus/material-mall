@@ -20,4 +20,5 @@ public class OrderViewDTO {
     private String paymentMethod;
     private String paymentSummary;
     private List<OrderItemViewDTO> items;
+    private List<DeliveryPackageDTO> deliveries;
 }

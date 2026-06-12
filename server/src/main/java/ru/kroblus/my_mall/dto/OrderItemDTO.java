@@ -32,4 +32,6 @@ public class OrderItemDTO {
     @NotNull
     private Integer product;
 
+    private Integer deliveryPackage;
+
 }

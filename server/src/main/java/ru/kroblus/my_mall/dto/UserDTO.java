@@ -1,5 +1,6 @@
 package ru.kroblus.my_mall.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.Size;
 import java.time.OffsetDateTime;
 import lombok.Getter;
@@ -24,6 +25,7 @@ public class UserDTO {
     private String email;
 
     @Size(max = 255)
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
 
     private String address;
@@ -32,5 +34,9 @@ public class UserDTO {
     private String phoneNumber;
 
     private OffsetDateTime createdAt;
+
+    private Boolean emailVerified;
+
+    private OffsetDateTime emailVerifiedAt;
 
 }

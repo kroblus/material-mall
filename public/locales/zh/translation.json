@@ -16,7 +16,8 @@
     "allProductsTitle": "浏览全部商品",
     "allProductsSubtitle": "按氛围、用途或分类筛选，每张卡片都通向更完整的商品故事。",
     "showAll": "显示全部",
-    "checkout": "去结账"
+    "checkout": "去结账",
+    "loadFailed": "无法加载商品，请检查 API 服务。"
   },
   "category": {
     "all": "全部",
@@ -77,7 +78,8 @@
     "favoriteCustomerOnly": "收藏功能仅面向普通用户账号。",
     "favoriteRemoved": "已取消收藏",
     "favoriteAdded": "已加入收藏",
-    "favoriteFailed": "收藏操作失败，请稍后重试。"
+    "favoriteFailed": "收藏操作失败，请稍后重试。",
+    "checkoutUnavailable": "该商品仍可展示，但商家完成微信支付入驻前暂不能结账。"
   },
   "order": {
     "title": "我的订单",
@@ -97,7 +99,48 @@
       "product quantity": "件商品",
       "product": "商品",
       "product price": "价格：{{price, currency}}"
-    }
+    },
+    "delivery": {
+      "title": "配送进度",
+      "packages": "个配送包裹",
+      "empty": "结账处理开始后，配送包裹会显示在这里。",
+      "selectPackage": "配送包裹",
+      "merchantPackage": "商家包裹",
+      "courier": "配送员",
+      "waitingAssignment": "等待分配配送员",
+      "liveLocation": "实时配送位置",
+      "liveLocationSubtitle": "此窗口打开期间，地图会自动刷新。",
+      "trackingError": "无法刷新实时位置。",
+      "timeline": "配送时间线",
+      "closeDetails": "关闭订单详情",
+      "statuses": {
+        "pending": "待处理",
+        "processing": "处理中",
+        "shipped": "已发货",
+        "preparing": "准备中",
+        "readyforpickup": "待取件",
+        "pickedup": "已取件",
+        "intransit": "配送中",
+        "delivered": "已送达",
+        "cancelled": "已取消"
+      },
+      "map": {
+        "ariaLabel": "配送位置地图",
+        "liveLocation": "实时位置",
+        "sharingPaused": "位置共享已暂停",
+        "refreshing": "正在刷新位置...",
+        "waitingLocation": "等待位置信息",
+        "updatedSeconds": "{{count}} 秒前更新",
+        "updatedMinutes": "{{count}} 分钟前更新",
+        "accuracy": "精度 {{meters}} 米",
+        "noGpsFix": "尚无 GPS 定位",
+        "waitingCourier": "等待配送员位置",
+        "routeAfterSharing": "配送员开始共享位置后，路线会显示在这里。"
+      }
+    },
+    "eyebrow": "订单",
+    "accountLedger": "账户订单汇总",
+    "loadError": "无法加载订单，请检查 API 服务。"
   },
   "cart": {
     "title": "购物车",
@@ -109,11 +152,15 @@
     "buy": "立即购买",
     "empty": "购物车为空",
     "goShopping": "去购物",
-    "removeSelected": "删除选中商品"
+    "removeSelected": "删除选中商品",
+    "checkoutUnavailable": "部分商品仍可展示，但商家完成微信支付入驻前暂不能结账。",
+    "itemCheckoutUnavailable": "该商家暂未开通结账"
   },
   "common": {
     "close": "关闭",
-    "more": "更多"
+    "more": "更多",
+    "retry": "重试",
+    "skipToMain": "跳到主要内容"
   },
   "login": {
     "title": "登录账户",
@@ -130,7 +177,8 @@
       "emptyFields": "请输入邮箱和密码",
       "failed": "登录失败：{{message}}",
       "checkCredentials": "请检查您的邮箱和密码"
-    }
+    },
+    "forgotPassword": "忘记密码？"
   },
   "signup": {
     "title": "创建账户",
@@ -174,7 +222,8 @@
       "shopNameRequired": "店铺名称不能为空",
       "shopPhoneRequired": "店铺电话不能为空",
       "shopDescriptionRequired": "店铺描述不能为空"
-    }
+    },
+    "roleDeliveryman": "配送员"
   },
   "manager": {
     "title": "管理系统",
@@ -362,6 +411,460 @@
         "badge": "商家店铺"
       },
       "loadError": "店铺资料加载失败"
+    },
+    "delivery": {
+      "title": "配送",
+      "myDeliveries": "我的配送任务",
+      "operations": "配送管理",
+      "driverSubtitle": "共享实时位置、查看路线，并逐步推进每个包裹的配送状态。",
+      "adminSubtitle": "查看商家包裹、分配状态、配送员实时位置和配送时间线。",
+      "anyStatus": "全部状态",
+      "refreshDeliveries": "刷新配送任务",
+      "refresh": "刷新",
+      "loadError": "无法加载配送包裹",
+      "shareLocationError": "无法共享位置",
+      "gpsUnavailable": "此浏览器不支持 GPS 定位。",
+      "gpsPermissionRequired": "需要 GPS 权限才能共享位置。",
+      "trackingUpdateError": "无法更新位置共享状态",
+      "statusUpdated": "配送状态已更新",
+      "statusUpdateError": "无法更新配送状态",
+      "assignmentRetried": "已重新尝试分配配送员",
+      "assignmentRetryError": "无法重新尝试分配配送员",
+      "shareLiveLocation": "共享实时位置",
+      "customerRouteVisible": "买家可以查看你的最新路线。",
+      "locationPaused": "位置共享当前已暂停。",
+      "gps": "GPS",
+      "demoRoute": "演示路线",
+      "pauseDemoRoute": "暂停演示路线",
+      "resumeDemoRoute": "继续演示路线",
+      "resetDemoRoute": "重置演示路线",
+      "on": "开启",
+      "off": "关闭",
+      "trackingRefreshError": "无法刷新实时位置。",
+      "taskQueueAria": "配送任务队列",
+      "taskQueue": "任务队列",
+      "packageCount": "{{count}} 个包裹",
+      "packageNumber": "包裹 #{{id}}",
+      "orderNumber": "订单 #{{id}}",
+      "unassignedShop": "未分配商家",
+      "noShippingAddress": "暂无收货地址",
+      "noItems": "暂无商品",
+      "updatedAt": "更新于 {{time}}",
+      "emptyPackages": "暂无配送包裹。",
+      "selectedTaskAria": "已选配送任务",
+      "merchantPackage": "商家包裹",
+      "customer": "买家",
+      "packageTimeline": "包裹时间线",
+      "taskControls": "任务操作",
+      "courierLabel": "配送员",
+      "waitingAssignment": "等待分配配送员",
+      "deliveryComplete": "配送已完成",
+      "noFurtherAction": "无需后续操作",
+      "retryAssignment": "重新分配",
+      "selectPackage": "请选择一个包裹查看路线。",
+      "statuses": {
+        "Preparing": "准备中",
+        "ReadyForPickup": "待取件",
+        "PickedUp": "已取件",
+        "InTransit": "配送中",
+        "Delivered": "已送达",
+        "Cancelled": "已取消"
+      },
+      "nextActions": {
+        "ReadyForPickup": "标记为待取件",
+        "PickedUp": "确认取件",
+        "InTransit": "开始配送",
+        "Delivered": "标记为已送达"
+      },
+      "invitation": {
+        "title": "邀请配送员",
+        "subtitle": "配送账号只能由管理员邀请创建。收件人将获得限时接受链接。",
+        "email": "邮箱",
+        "firstName": "名",
+        "lastName": "姓",
+        "submit": "发送邀请",
+        "sent": "配送员邀请已发送",
+        "error": "配送员邀请发送失败"
+      }
+    },
+    "settlements": {
+      "menu": "结算账本",
+      "eyebrow": "支付结算",
+      "title": "结算账本",
+      "subtitle": "查看已支付商家分组、平台补贴、平台佣金和待执行的微信分账记录。",
+      "refresh": "刷新",
+      "order": "订单",
+      "subtotal": "商品小计",
+      "merchantDiscount": "商家优惠",
+      "platformSubsidy": "平台补贴",
+      "customerPaid": "用户实付",
+      "commission": "平台佣金",
+      "receivable": "商家应收",
+      "sharingStatus": "分账状态",
+      "createdAt": "创建时间",
+      "empty": "暂无已支付结算分组。",
+      "loadError": "无法加载结算账本",
+      "settlementStatus": "Settlement status",
+      "review": "Needs review",
+      "subsidyStatus": "补差状态",
+      "jobAttempts": "任务尝试次数",
+      "sharingJob": "分账",
+      "subsidyJob": "补差",
+      "issue": "异常"
+    },
+    "refunds": {
+      "menu": "退款工单",
+      "eyebrow": "支付",
+      "title": "商家分组退款",
+      "subtitle": "安全回退平台佣金与补差，并跟踪商家分组退款直到完成。",
+      "refresh": "刷新",
+      "scopeTitle": "当前仅支持整组退款",
+      "scopeDescription": "每次请求会退回一个已支付商家分组。按商品拆分的退货工单留待后续迭代。",
+      "refundable": "可退款分组",
+      "active": "处理中工单",
+      "manual": "需人工复核",
+      "settlementTab": "商家结算",
+      "workOrderTab": "退款工单",
+      "noSettlements": "暂无商家结算分组。",
+      "noRefunds": "暂无退款工单。",
+      "order": "订单",
+      "shop": "店铺",
+      "customerPaid": "用户实付",
+      "subsidy": "平台补差",
+      "commission": "平台佣金",
+      "settlementStatus": "结算状态",
+      "sharingStatus": "分账状态",
+      "action": "操作",
+      "request": "发起退款",
+      "reference": "退款单号",
+      "amount": "退款金额",
+      "stage": "阶段",
+      "providerStatus": "微信状态",
+      "createdAt": "创建时间",
+      "issue": "异常",
+      "modalTitle": "发起商家整组退款",
+      "modalSummary": "将为订单 #{{orderId}} 的 {{shopName}} 退款：{{amount}}。",
+      "reason": "退款原因",
+      "reasonRequired": "请输入退款原因。",
+      "confirm": "创建退款工单",
+      "cancel": "取消",
+      "created": "退款工单已创建",
+      "createError": "无法创建退款工单",
+      "loadError": "无法加载退款数据",
+      "subsidyStatus": "补差状态",
+      "jobAttempts": "任务尝试次数",
+      "sharingJob": "分账",
+      "subsidyJob": "补差",
+      "refundJob": "退款",
+      "retrySharing": "重试分账",
+      "retrySubsidy": "重试补差",
+      "retryRefund": "重试退款",
+      "retryQueued": "支付任务已重新入队",
+      "retryError": "无法重新入队支付任务",
+      "viewAudit": "查看审计",
+      "auditTitle": "支付审计时间线",
+      "settlementAuditTitle": "订单 #{{orderId}} · {{shopName}} 的支付审计",
+      "refundAuditTitle": "退款 {{reference}} · {{shopName}} 的支付审计",
+      "auditLoadError": "无法加载支付审计事件。",
+      "auditEmpty": "暂无支付审计事件。",
+      "auditEntity": "{{entityType}} · {{entityReference}}",
+      "runMaintenance": "Run payout jobs",
+      "maintenanceSuccess": "Payout maintenance completed.",
+      "maintenanceError": "Unable to run payout maintenance.",
+      "maintenanceResultTitle": "Payout maintenance run completed",
+      "maintenanceResultDescription": "Subsidy records scanned: {{subsidies}}. Profit-sharing records scanned: {{sharing}}. Refund records scanned: {{refunds}}.",
+      "workflow": "流程状态",
+      "settlementJob": "结算组"
+    },
+    "paymentStatuses": {
+      "PENDING": {
+        "label": "Pending",
+        "description": "Waiting for the next automated job run."
+      },
+      "PROCESSING": {
+        "label": "Processing",
+        "description": "The provider has accepted the request and a follow-up query is pending."
+      },
+      "PENDING_SHARING": {
+        "label": "Pending sharing",
+        "description": "The merchant group is waiting for WeChat profit sharing."
+      },
+      "PENDING_SHARING_RETURN": {
+        "label": "Returning commission",
+        "description": "Commission must be returned before the buyer refund is sent."
+      },
+      "PENDING_REFUND": {
+        "label": "Pending refund",
+        "description": "The refund is ready to be sent to WeChat Pay."
+      },
+      "PENDING_SUBSIDY_RETURN": {
+        "label": "Returning subsidy",
+        "description": "Platform coupon subsidy must be returned before completion."
+      },
+      "PENDING_SUBSIDY": {
+        "label": "Pending subsidy",
+        "description": "Platform coupon subsidy is waiting to be dispatched."
+      },
+      "REFUND_PROCESSING": {
+        "label": "Refund processing",
+        "description": "WeChat Pay is processing the refund."
+      },
+      "REFUND_REQUESTED": {
+        "label": "Refund requested",
+        "description": "A refund work order exists for this merchant group."
+      },
+      "REFUNDED": {
+        "label": "Refunded",
+        "description": "The merchant group refund has completed."
+      },
+      "SHARED": {
+        "label": "Shared",
+        "description": "Profit sharing completed successfully."
+      },
+      "FINISHED": {
+        "label": "Finished",
+        "description": "Provider processing finished successfully."
+      },
+      "SUCCESS": {
+        "label": "Success",
+        "description": "The provider reported success."
+      },
+      "PAID": {
+        "label": "Paid",
+        "description": "The payment has completed."
+      },
+      "EXPIRED": {
+        "label": "Expired",
+        "description": "The payment attempt expired."
+      },
+      "CANCELLED": {
+        "label": "Cancelled",
+        "description": "The payment attempt was cancelled."
+      },
+      "CLOSED": {
+        "label": "Closed",
+        "description": "The provider closed this process; manual recovery is required."
+      },
+      "FAILED": {
+        "label": "Failed",
+        "description": "The provider reported failure; manual review is required."
+      },
+      "FAIL": {
+        "label": "Failed",
+        "description": "The provider reported failure; manual review is required."
+      },
+      "MANUAL_REVIEW": {
+        "label": "Manual review",
+        "description": "Automation stopped here and an operator must review the record."
+      },
+      "SHARING_FAILED": {
+        "label": "Sharing failed",
+        "description": "Profit sharing failed and requires manual recovery."
+      },
+      "PREPARING": {
+        "label": "准备中",
+        "description": "支付请求正在创建，库存和优惠券预留尚未进入可支付状态。"
+      }
+    },
+    "paymentOnboarding": {
+      "menu": "Payment onboarding",
+      "eyebrow": "Payments",
+      "title": "WeChat Pay onboarding",
+      "subtitle": "Track whether your store can accept checkout through the WeChat Pay platform model.",
+      "refresh": "Refresh",
+      "loadError": "Payment onboarding status could not be loaded",
+      "empty": "No merchant onboarding record found.",
+      "statusTitle": "Onboarding status",
+      "checkoutTitle": "Checkout availability",
+      "subMerchantTitle": "Sub-merchant ID",
+      "missingSubMerchantId": "No sub-merchant ID",
+      "checkoutEnabled": "Checkout enabled",
+      "checkoutDisabled": "Checkout disabled",
+      "enabledMessage": "Checkout is enabled",
+      "disabledMessage": "Checkout is disabled",
+      "enabledDescription": "Your products can be purchased through WeChat Pay checkout.",
+      "disabledDescription": "Products can stay visible, but shoppers cannot check out items from this merchant until onboarding is complete.",
+      "controlsTitle": "What this controls",
+      "controlsBody": "The storefront can still display approved products while onboarding is pending, but checkout blocks merchant groups that do not have completed WeChat Pay onboarding and a secondary merchant ID.",
+      "statuses": {
+        "NOT_STARTED": {
+          "label": "Not started",
+          "description": "No WeChat Pay secondary merchant onboarding has been submitted yet."
+        },
+        "PENDING": {
+          "label": "Pending review",
+          "description": "The onboarding application is under review or waiting for required materials."
+        },
+        "COMPLETED": {
+          "label": "Completed",
+          "description": "The store has an active WeChat Pay secondary merchant ID."
+        },
+        "REJECTED": {
+          "label": "Rejected",
+          "description": "Onboarding was rejected and needs administrator follow-up before checkout can open."
+        }
+      }
+    },
+    "merchantCoupons": {
+      "menu": "Store coupons",
+      "eyebrow": "Promotions",
+      "title": "Store coupons",
+      "subtitle": "Create one store-funded discount per shopper checkout. The quote engine automatically selects the strongest eligible coupon."
+    },
+    "platformSettings": {
+      "menu": "Checkout settings",
+      "eyebrow": "Platform",
+      "title": "Checkout settings",
+      "subtitle": "Control the global commission rate and platform-funded coupons. Production payment reconciliation will use these persisted values.",
+      "commissionTitle": "Commission rate",
+      "commissionLabel": "Commission (%)",
+      "saveCommission": "Save commission",
+      "platformCoupons": "Platform coupons",
+      "loadError": "Commission rate could not be loaded",
+      "saved": "Commission rate saved",
+      "saveError": "Commission rate could not be saved"
+    },
+    "inventoryAlerts": {
+      "menu": "Low stock alerts",
+      "eyebrow": "Inventory",
+      "title": "Low stock alerts",
+      "subtitle": "Products appear here when available inventory drops below the configured threshold.",
+      "refresh": "Refresh",
+      "loadError": "Inventory alerts could not be loaded",
+      "empty": "No low stock products.",
+      "product": "Product",
+      "available": "Available",
+      "threshold": "Alert threshold",
+      "status": "Status",
+      "productStatuses": {
+        "Pending": "Pending",
+        "Approved": "Approved",
+        "Rejected": "Rejected"
+      }
+    },
+    "coupons": {
+      "create": "Create coupon",
+      "createTitle": "Create coupon",
+      "editTitle": "Edit coupon",
+      "saved": "Coupon saved",
+      "loadError": "Coupons could not be loaded",
+      "saveError": "Coupon could not be saved",
+      "empty": "No coupons yet.",
+      "name": "Name",
+      "discount": "Discount",
+      "discountType": "Discount type",
+      "fixedAmount": "Fixed CNY amount",
+      "percentage": "Percentage",
+      "percentageValue": "{{value}}%",
+      "percentageInput": "Percentage (0 to 100)",
+      "amountInput": "Discount amount (CNY)",
+      "minimumSpend": "Minimum spend",
+      "minimumSpendInput": "Minimum spend (CNY)",
+      "validity": "Validity",
+      "validityPeriod": "Validity period",
+      "usage": "Usage",
+      "unlimited": "Unlimited",
+      "perUserLimit": "Per-user limit",
+      "totalUsageLimit": "Total usage limit",
+      "perUserUsageLimit": "Per-user usage limit",
+      "status": "Status",
+      "active": "Active",
+      "paused": "Paused",
+      "enabled": "Enabled",
+      "actions": "Actions",
+      "edit": "Edit"
+    },
+    "paymentJobs": {
+      "notRequired": "无需处理",
+      "noIssue": "暂无异常",
+      "attempts": "{{label}}：{{count}} 次"
+    },
+    "paymentAudit": {
+      "events": {
+        "PAYMENT_ATTEMPT_CREATED": "支付尝试已创建",
+        "PAYMENT_ATTEMPT_PAID": "支付已完成",
+        "PAYMENT_ATTEMPT_EXPIRED": "支付已过期",
+        "PAYMENT_REMOTE_MAINTENANCE_FAILED": "支付对账失败",
+        "PROFIT_SHARING_REMOTE_FAILED": "分账远端调用失败",
+        "PROFIT_SHARING_MANUAL_REVIEW": "分账进入人工复核",
+        "PROFIT_SHARING_RETRY_QUEUED": "分账重试已入队",
+        "PLATFORM_SUBSIDY_REMOTE_FAILED": "平台补差远端调用失败",
+        "PLATFORM_SUBSIDY_MANUAL_REVIEW": "平台补差进入人工复核",
+        "PLATFORM_SUBSIDY_RETRY_QUEUED": "平台补差重试已入队",
+        "MERCHANT_GROUP_REFUND_CREATED": "商家分组退款已创建",
+        "MERCHANT_GROUP_REFUND_REMOTE_FAILED": "商家分组退款远端调用失败",
+        "MERCHANT_GROUP_REFUND_MANUAL_REVIEW": "商家分组退款进入人工复核",
+        "MERCHANT_GROUP_REFUND_RETRY_QUEUED": "商家分组退款重试已入队",
+        "WECHAT_PAYMENT_NOTIFICATION_ACCEPTED": "微信支付回调已入箱",
+        "WECHAT_PAYMENT_NOTIFICATION_DUPLICATE_IGNORED": "重复微信支付回调已忽略",
+        "WECHAT_PAYMENT_NOTIFICATION_PROCESSED": "微信支付回调已处理",
+        "WECHAT_PAYMENT_NOTIFICATION_PROCESSING_FAILED": "微信支付回调处理失败",
+        "ADMIN_PAYMENT_MAINTENANCE_TRIGGERED": "Manual payment maintenance triggered",
+        "ADMIN_PAYOUT_MAINTENANCE_TRIGGERED": "Manual payout maintenance triggered",
+        "PAYMENT_ATTEMPT_CANCELLED": "支付已取消",
+        "WECHAT_PAYMENT_NOTIFICATION_REFERENCE_CONFLICT_IGNORED": "微信支付回调单号冲突已忽略"
+      },
+      "entity": "{{entityType}} · {{entityReference}}"
+    },
+    "payments": {
+      "menu": "支付尝试",
+      "eyebrow": "支付",
+      "title": "支付尝试",
+      "subtitle": "集中监控微信支付尝试、回调处理和对账异常。",
+      "scopeTitle": "近期支付操作",
+      "scopeDescription": "展示最近 100 条支付尝试。可通过审计时间线查看回调、对账和过期事件。",
+      "refresh": "刷新",
+      "pending": "待支付",
+      "paid": "已支付",
+      "issues": "需关注",
+      "reference": "支付引用",
+      "buyer": "买家",
+      "order": "订单",
+      "channel": "服务商 / 渠道",
+      "status": "状态",
+      "amount": "金额",
+      "expiresAt": "过期时间",
+      "paidAt": "支付时间",
+      "latestIssue": "最近问题",
+      "action": "操作",
+      "viewAudit": "查看审计",
+      "empty": "暂无支付尝试。",
+      "loadError": "无法加载支付尝试。",
+      "auditTitle": "支付 {{reference}} 的审计",
+      "auditLoadError": "无法加载支付审计事件。",
+      "runMaintenance": "Run maintenance",
+      "maintenanceSuccess": "Payment maintenance completed.",
+      "maintenanceError": "Unable to run payment maintenance.",
+      "maintenanceResultTitle": "Maintenance run completed",
+      "maintenanceResultDescription": "Inbox callbacks processed: {{notifications}}. Pending payments reconciled: {{payments}}.",
+      "workflow": "流程状态",
+      "paymentAttempt": "支付尝试"
+    },
+    "paymentStatusLegend": {
+      "title": "支付状态说明",
+      "description": "支付、退款、分账和补差使用同一套颜色。红色状态需要运营复核后再重试。",
+      "ariaLabel": "支付状态示例"
+    },
+    "paymentWorkflow": {
+      "manual-review": {
+        "label": "需要人工复核",
+        "description": "自动处理已停止或重试失败，请先查看审计时间线再排队重试。"
+      },
+      "active": {
+        "label": "自动处理中",
+        "description": "定时任务或支付平台回调会继续推进该流程。"
+      },
+      "complete": {
+        "label": "已完成",
+        "description": "所有必需的支付流程步骤都已进入终态。"
+      },
+      "idle": {
+        "label": "未开始",
+        "description": "暂无必需的支付流程步骤开始处理。"
+      },
+      "attempts": "{{label}}：已尝试 {{count}} 次",
+      "issue": "{{label}}异常：{{message}}",
+      "retryable": "可重试"
     }
   },
   "checkout": {
@@ -370,7 +873,7 @@
     "backToCart": "返回购物车",
     "backToShop": "返回商城",
     "shippingAddress": "收货地址",
-    "paymentDetails": "付款信息",
+    "paymentDetails": "支付信息",
     "reviewOrder": "确认订单",
     "orderSummary": "订单摘要",
     "selectedProducts": "已选商品",
@@ -407,6 +910,50 @@
       "cardNumber": "请输入 16 位银行卡号。",
       "cvv": "请输入 3 位 CVV。",
       "expirationDate": "请使用 MM/YY 格式。"
+    },
+    "cartLoadError": "无法加载购物车",
+    "shipmentDetails": "配送信息",
+    "currentUser": "当前用户",
+    "noShippingAddress": "未填写配送地址",
+    "noPaymentMethod": "未选择支付方式",
+    "wechat": {
+      "eyebrow": "微信支付",
+      "statusTitle": "微信支付状态",
+      "statusSubtitle": "安全完成支付，订单将在回调验证后创建。",
+      "reservationNote": "发起支付后，选中的商品和优惠券将保留 15 分钟。",
+      "chooseChannel": "选择微信支付方式",
+      "nativeTitle": "微信扫码支付",
+      "nativeSubtitle": "在电脑上生成二维码，使用微信扫码。",
+      "h5Title": "微信 H5 支付",
+      "h5Subtitle": "在手机浏览器中继续微信支付。",
+      "reviewNote": "订单仅会在微信支付回调验证成功后创建。",
+      "startPayment": "发起微信支付",
+      "creating": "正在创建支付...",
+      "createError": "无法创建微信支付",
+      "pollError": "无法刷新支付状态",
+      "qrError": "无法生成支付二维码",
+      "loading": "正在加载支付状态...",
+      "reference": "支付编号",
+      "statusPaid": "支付成功",
+      "statusExpired": "支付已超时",
+      "statusPending": "等待支付",
+      "statusLoading": "正在加载",
+      "nativeInstruction": "使用微信扫描二维码完成支付。",
+      "h5Instruction": "在手机浏览器中打开微信支付页面。",
+      "continueH5": "继续微信支付",
+      "expiresIn": "支付将在 {{countdown}} 后超时",
+      "invalidCheckoutUrl": "支付链接无效",
+      "refreshStatus": "刷新状态",
+      "qrAlt": "微信支付二维码",
+      "statusCancelled": "支付已取消",
+      "cancelPayment": "取消支付",
+      "cancelling": "正在取消...",
+      "cancelError": "无法取消支付",
+      "onboardingBlocked": "所选商品中有商家尚未完成微信支付入驻，暂不能发起结账。",
+      "demoModeNotice": "本地演示模式已开启。点击按钮会模拟已验证的微信回调，并创建订单。",
+      "completeDemoPayment": "完成演示支付",
+      "demoCompleting": "正在完成演示支付...",
+      "demoCompleteError": "无法完成演示支付"
     }
   },
   "dashboard": {
@@ -519,5 +1066,51 @@
     "noShops": "暂无店铺收入数据。",
     "noStoreRevenue": "暂无店铺收入数据。",
     "noSystemRevenue": "暂无系统收入数据。"
+  },
+  "auth": {
+    "accountSecurity": "账号安全",
+    "requestFailed": "请求无法完成。",
+    "sendLink": "发送链接",
+    "passwordMismatch": "两次密码不一致。",
+    "confirmPassword": "确认密码",
+    "invalidLink": "此链接无效或不完整。",
+    "verifying": "正在验证链接...",
+    "backToLogin": "返回登录",
+    "phoneNumber": "手机号",
+    "address": "地址",
+    "forgotPassword": {
+      "title": "重置密码",
+      "subtitle": "输入邮箱地址。如果账号存在，系统将发送重置链接。",
+      "sent": "请查收邮件完成后续操作。"
+    },
+    "resetPassword": {
+      "title": "设置新密码",
+      "subtitle": "请使用至少八个字符，并避免与其他账号共用。",
+      "submit": "更新密码"
+    },
+    "verifyEmail": {
+      "title": "验证邮箱",
+      "subtitle": "邮箱验证可保护结账和账号找回。",
+      "success": "邮箱已验证。"
+    },
+    "deliveryInvitation": {
+      "eyebrow": "配送团队",
+      "title": "接受邀请",
+      "subtitle": "创建配送账号。只有接受邀请后才会开通轨迹权限。",
+      "submit": "创建配送账号"
+    }
+  },
+  "notifications": {
+    "eyebrow": "Account",
+    "title": "Notifications",
+    "unreadCount": "{{count}} unread notifications",
+    "refresh": "Refresh",
+    "loadError": "Notifications could not be loaded.",
+    "updateError": "Notification could not be updated.",
+    "loading": "Loading notifications...",
+    "empty": "No notifications yet.",
+    "unread": "Unread",
+    "markRead": "Mark as read",
+    "archive": "Archive"
   }
 }
